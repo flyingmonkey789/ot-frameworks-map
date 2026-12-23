@@ -1,0 +1,955 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OT/ICS Cybersecurity Frameworks Map</title>
+<meta name="description" content="Explore OT and ICS cybersecurity laws, regulations, and frameworks for 197 countries on an interactive globe, with links to source documents.">
+<link rel="canonical" href="https://flyingmonkey789.github.io/ot-frameworks-map/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none' stroke='%231d2bd8' stroke-width='2.5'%3E%3Ccircle cx='16' cy='16' r='13'/%3E%3Cellipse cx='16' cy='16' rx='5.5' ry='13'/%3E%3Cpath d='M3 16h26'/%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:title" content="OT/ICS Cybersecurity Frameworks Map">
+<meta property="og:description" content="Explore OT and ICS cybersecurity laws, regulations, and frameworks for 197 countries on an interactive globe, with links to source documents.">
+<meta property="og:url" content="https://flyingmonkey789.github.io/ot-frameworks-map/">
+<meta name="twitter:card" content="summary">
+<style>
+/* Spacing scale: s1 4 · s2 8 · s3 12 · s4 16 · s5 24 · s6 32 · s7 48. One radius: 6px. One control height: 40px. */
+:root{color-scheme:light dark;--s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:24px;--s6:32px;--s7:48px;--r:6px;--h:40px;
+--bg:light-dark(#ffffff,#0e1016);--ink:light-dark(#15171c,#e9eaee);--body:light-dark(#30333b,#c9ccd4);--mute:light-dark(#5f6470,#9aa0ad);--rule:light-dark(#e4e5e9,#252833);--acc:light-dark(#1d2bd8,#8c96ff);--sea:light-dark(#f1f3f7,#141824);--land:light-dark(#dadde4,#2a2f3d);--sel:light-dark(#15171c,#f3f4f7)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:inherit;font-weight:600;margin:0;text-wrap:balance;letter-spacing:-.01em}
+p{margin:0;text-wrap:pretty}
+button,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:var(--s5)}
+@media(max-width:600px){.wrap{padding-inline:var(--s4)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{padding-top:var(--s7);padding-bottom:var(--s6)}
+.hr{border-top:1px solid var(--rule)}
+header h1{font-size:clamp(30px,3.6vw,44px);line-height:1.1}
+header p{margin-top:var(--s3);color:var(--mute);max-width:46rem;text-wrap:balance}
+header .by{font-size:14px}
+header .by a{color:var(--ink);text-decoration-color:var(--mute);text-decoration-thickness:1px;text-underline-offset:3px}
+header .by a:hover{color:var(--acc);text-decoration-color:var(--acc)}
+@media(max-width:600px){header{padding-top:var(--s6);padding-bottom:var(--s5)}}
+</style>
+<header class="wrap">
+  <h1>OT/ICS Cybersecurity Frameworks Map</h1>
+  <p>Explore the laws, regulations, directives, and frameworks governing the cybersecurity of industrial control systems and operational technology (OT) around the world.</p>
+  <p class="by">Maintained by <a href="https://www.linkedin.com/in/kschewitz" target="_blank" rel="noopener">Kamden Schewitz</a></p>
+</header>
+
+<style>
+main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:var(--s7);padding-top:var(--s6);padding-bottom:var(--s7);align-items:start}
+@media(max-width:900px){main{grid-template-columns:minmax(0,1fr);padding-top:var(--s5)}}
+.stage{position:sticky;top:var(--s4)}
+@media(max-width:900px){.stage{position:static}}
+.label{display:block;font-size:13px;line-height:1.45;color:var(--mute);margin-bottom:var(--s2)}
+.regions{display:flex;flex-wrap:wrap;justify-content:flex-start;gap:var(--s2)}
+.rg{flex:none;display:inline-flex;align-items:center;gap:var(--s2);height:var(--h);padding:0 var(--s3);border:1px solid var(--rule);border-radius:var(--r);background:var(--bg);color:var(--ink);font-size:14px;font-weight:500;line-height:1;white-space:nowrap;cursor:pointer}
+.rg i{width:8px;height:8px;border-radius:2px;flex:none;box-shadow:0 0 0 1px var(--bg)}
+.rg:hover{border-color:var(--mute)}
+.rg[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.globe{position:relative;aspect-ratio:1;width:100%;max-width:560px;margin:var(--s6) auto 0;touch-action:none}
+@media(max-width:900px){.globe{max-width:440px;margin-top:var(--s5)}}
+.globe svg{width:100%;height:100%;display:block;cursor:grab;border-radius:50%}
+.globe svg:active{cursor:grabbing}
+.sphere{fill:var(--sea)}
+.grat{fill:none;stroke:var(--rule);stroke-width:.5}
+.c{stroke:var(--bg);stroke-width:.6;transition:fill .3s ease}
+.c.go{cursor:pointer}
+.c.go:hover{stroke:var(--ink);stroke-width:1.2}
+.c.sel{fill:var(--sel)!important;stroke:var(--bg);stroke-width:1.5}
+.c.dot{stroke-width:1}
+.lbl{font-family:inherit;font-weight:600;font-size:13px;fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round;pointer-events:none;text-anchor:middle}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);font-size:13px;line-height:1.45;padding:var(--s1) var(--s2);border-radius:var(--r);white-space:nowrap;opacity:0;transform:translate(-50%,-140%);transition:opacity .1s}
+.msg{position:absolute;inset:0;display:grid;place-items:center;color:var(--mute);font-size:15px;text-align:center;padding:var(--s5)}
+.under{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--s3) var(--s4);max-width:560px;margin:var(--s4) auto 0}
+@media(max-width:900px){.under{max-width:440px;margin-left:0}.globe{margin-left:0}.stage,.panel{width:100%;max-width:640px}}
+.tools{display:flex;border:1px solid var(--mute);border-radius:var(--r);overflow:hidden;flex:none}
+.tools button{min-width:52px;height:44px;padding:0 var(--s3);border:0;background:var(--bg);font-size:24px;font-weight:500;line-height:1;color:var(--ink);cursor:pointer}
+.tools button+button{border-left:1px solid var(--mute)}
+.tools button:hover{background:var(--ink);color:var(--bg)}
+.info{position:relative;flex:none}
+.info button{width:var(--h);height:var(--h);border:1px solid var(--rule);border-radius:50%;background:var(--bg);color:var(--mute);font:italic 600 15px/1 Georgia,serif;cursor:pointer}
+.info button:hover,.info button[aria-expanded=true]{color:var(--ink);border-color:var(--mute)}
+.info p{position:absolute;right:0;bottom:calc(100% + var(--s2));z-index:3;width:max-content;max-width:min(280px,80vw);padding:var(--s2) var(--s3);border-radius:var(--r);background:var(--ink);color:var(--bg);font-size:13px;line-height:1.45}
+</style>
+<div class="wrap"><div class="hr"></div></div>
+<main class="wrap">
+<section class="stage" aria-label="Globe">
+  <span class="label" id="rgl">Region</span>
+  <div class="regions" id="regions" role="group" aria-labelledby="rgl"></div>
+  <div class="globe" id="globe">
+    <div class="msg" id="msg">Loading the globe…</div>
+    <div class="tip" id="tip"></div>
+  </div>
+  <div class="under">
+    <div class="tools" role="toolbar" aria-label="Globe controls">
+      <button id="zin" aria-label="Zoom in">+</button>
+      <button id="zout" aria-label="Zoom out">−</button>
+    </div>
+    <div class="info"><button id="infoBtn" aria-label="How to use the globe" aria-expanded="false" aria-controls="infoTip">i</button>
+      <p id="infoTip" role="tooltip" hidden>Drag to rotate and scroll to zoom. Click a country to see its rules. With the globe focused, arrow keys rotate it.</p></div>
+  </div>
+</section>
+
+<style>
+.panel{scroll-margin-top:var(--s4);border-left:1px solid var(--rule);padding-left:var(--s7)}
+@media(max-width:900px){.panel{border-left:0;padding-left:0;border-top:1px solid var(--rule);padding-top:var(--s5);margin-top:var(--s6)}}
+.panel>*{max-width:640px}
+.crumb{display:flex;align-items:center;gap:var(--s2);height:21px;font-size:13px;line-height:1.45;color:var(--mute);margin-bottom:var(--s2)}
+.crumb i{width:8px;height:8px;border-radius:2px;flex:none}
+.crumb button{border:0;background:none;padding:0;color:var(--acc);font-size:13px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.panel h2{font-size:clamp(28px,3.2vw,36px);line-height:1.1;max-width:20ch}
+.blurb{margin-top:var(--s3);color:var(--body);max-width:60ch}
+.ctl{margin-top:var(--s5);padding-top:var(--s5);border-top:1px solid var(--rule)}
+.field select{appearance:none;display:block;width:100%;max-width:320px;height:var(--h);padding:0 36px 0 var(--s3);border:1px solid var(--rule);border-radius:var(--r);background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%235f6470' stroke-width='1.5'/%3E%3C/svg%3E") no-repeat right var(--s3) center;font-size:16px;color:var(--ink);cursor:pointer}
+.field select:hover{border-color:var(--mute)}
+/* status row: fixed equal columns so values never shift; each column is also the filter */
+.stats{display:grid;grid-template-columns:minmax(64px,.6fr) repeat(4,minmax(0,1fr));gap:var(--s2)}
+.ctl{container-type:inline-size}
+@container (max-width:511px){.stats{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@container (max-width:300px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.stat{display:flex;flex-direction:column;align-items:flex-start;gap:var(--s1);padding:var(--s3);border:1px solid var(--rule);border-radius:var(--r);background:var(--bg);text-align:left;cursor:pointer;color:var(--ink)}
+.stat b{font-weight:500;font-size:24px;line-height:1;font-variant-numeric:tabular-nums}
+.stat span{font-size:13px;line-height:1.3;color:var(--mute);white-space:nowrap}
+.stat:hover{border-color:var(--mute)}
+.stat[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.stat:disabled{cursor:default;opacity:.45}
+.stat:disabled:hover{border-color:var(--rule)}
+@container (max-width:300px){.stat b{font-size:20px}}
+.sticky{position:sticky;top:0;z-index:2;background:var(--bg);padding-bottom:var(--s4)}
+@media(max-width:900px){.sticky{position:static}}
+</style>
+<section class="panel" id="panel" aria-live="polite">
+  <div class="crumb" id="crumb"></div>
+  <h2 id="where"></h2>
+  <p class="blurb" id="blurb"></p>
+  <div class="ctl sticky">
+    <div class="stats" id="stats" role="group" aria-label="Filter by status"></div>
+  </div>
+
+<style>
+.list{transition:opacity .15s}
+.list.fade{opacity:.35}
+.sec{margin-top:var(--s6)}
+.sec:first-child{margin-top:var(--s4)}
+.sech{display:flex;align-items:baseline;gap:var(--s4);width:100%;margin:0;padding:0 0 var(--s3);border:0;border-bottom:1px solid var(--ink);background:none;color:var(--ink);text-align:left}
+.sech h3{font-size:22px;line-height:1.2;flex:1 1 auto}
+.sech .n{flex:none;font-size:13px;line-height:1.45;color:var(--mute);font-variant-numeric:tabular-nums}
+button.sech{cursor:pointer}
+button.sech .tg{flex:none;font-size:13px;line-height:1.45;font-weight:500;color:var(--acc)}
+.cap{margin-top:var(--s6);font-size:13px;line-height:1.45;color:var(--mute)}
+.sec.cty{margin-top:0}
+.cty .sech{padding:var(--s3) 0;border-bottom-color:var(--rule)}
+.cty .sech h3{font-size:16px;line-height:1.4}
+.cty .sech:hover h3{color:var(--acc)}
+.cty>div{padding-left:var(--s4);margin-left:1px;border-left:1px solid var(--rule)}
+.cty .sech[aria-expanded=true]{border-bottom-color:var(--ink)}
+.ot{flex:none;font-size:12px;font-weight:500;line-height:1.45;color:var(--ink)}
+.lead{padding-top:var(--s4);font-size:13px;line-height:1.45;color:var(--mute);max-width:60ch}
+.lead button{border:0;background:none;padding:0;color:var(--acc);font-size:13px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.top a{color:inherit;text-decoration:underline;text-decoration-color:var(--mute);text-decoration-thickness:1px;text-underline-offset:3px}
+.top a:hover{color:var(--acc);text-decoration-color:var(--acc)}
+.sec ul{list-style:none;margin:0;padding:0}
+.sec li{padding:var(--s4) 0;border-bottom:1px solid var(--rule)}
+/* title + badge: badge aligns to the first line and drops below when space runs out */
+.top{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:var(--s4);row-gap:var(--s2)}
+.top b{flex:1 1 24ch;font-weight:600;font-size:16px;line-height:1.4;text-wrap:pretty}
+.badge{flex:none;display:inline-flex;align-items:center;height:24px;padding:0 10px;border:1px solid transparent;border-radius:12px;font-size:12px;font-weight:600;line-height:1;white-space:nowrap}
+/* weight falls with legal force: solid, tinted, outlined, grey */
+.badge.m{background:var(--acc);color:var(--bg)}
+.badge.p{background:color-mix(in srgb,var(--acc) 14%,var(--bg));color:var(--acc)}
+.badge.x{border-color:color-mix(in srgb,var(--acc) 55%,var(--bg));color:var(--acc)}
+.badge.v{background:var(--sea);color:var(--body)}
+.scope{margin-top:var(--s1);font-size:13px;line-height:1.45;color:var(--mute);max-width:60ch}
+.sec li p{margin-top:var(--s2);font-size:15px;line-height:1.6;color:var(--body);max-width:64ch}
+.none{padding:var(--s4) 0;color:var(--mute);font-size:15px}
+.none button{border:0;background:none;padding:0;color:var(--acc);font-size:15px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+</style>
+  <div class="list" id="list"></div>
+</section>
+</main>
+
+<style>
+footer{color:var(--mute);font-size:13px;line-height:1.45;border-top:1px solid var(--rule);padding-top:var(--s4);padding-bottom:var(--s7)}
+footer p{max-width:none;text-wrap:wrap}
+footer .src{margin-top:var(--s2)}
+footer a{color:inherit;text-underline-offset:3px}
+</style>
+<footer class="wrap"><p>This overview was last reviewed in December 2026. Statuses and dates change, so check the official text and your counsel before relying on any entry. Country profiles cover all 193 UN member states plus Kosovo, Palestine, Taiwan and Vatican City. “None found” means no published rule turned up, not that none exists. Titles link to the official text where one is online, and many are in the local language.</p><p class="src">Country research draws on the <a href="https://www.cybersecuritydatabase.org/en/" target="_blank" rel="noopener">Cybersecurity Database</a> (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>, summaries rewritten) and the <a href="https://cyberpolicyportal.unidir.org/" target="_blank" rel="noopener">UNIDIR Cyber Policy Portal</a>.</p></footer>
+
+<script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/datamaps@0.5.9/dist/datamaps.world.min.js"></script>
+<script>
+{
+const M='Mandatory',P='Phasing in',X='Proposed',V='Voluntary';
+const TAG={[M]:'m',[P]:'p',[X]:'x',[V]:'v'};
+const STATUSES=[M,P,X,V];
+
+/* n: title, k: status, s: scope, d: description, u: official source */
+const GLOBAL=[
+ {n:"ISA/IEC 62443 series",k:V,s:"All Industrial Sectors · Asset Owners, Integrators, Product Suppliers",d:"ISA/IEC 62443 is the core family of standards for OT security, and asset owners, system integrators and product suppliers use it across all industrial sectors. It divides a system into zones, which group assets with the same security needs, and conduits, which are the communication paths between zones. Each zone gets a target security level, from SL 1 to SL 4, that sets how strong its protections must be. Part 4-1 defines how suppliers develop products securely, and part 4-2 sets requirements for individual components. The ISASecure and IECEE schemes certify products and processes against the series, and most regulations on this globe reference it.",u:"https://www.isa.org/standards/isa-62443-series-of-standards"},
+ {n:"NIST SP 800-82 Rev. 3 (2023)",k:V,s:"All OT · Guidance",d:"NIST Special Publication 800-82, revised in 2023, is a guide to securing operational technology. It includes an OT overlay that adapts the SP 800-53 security control catalogue to industrial systems. Organisations outside the US also use it widely as a reference. A draft of Revision 4 was released for comment in September 2026.",u:"https://csrc.nist.gov/pubs/sp/800/82/r3/final"},
+ {n:"NIST Cybersecurity Framework 2.0 (2024)",k:V,s:"Cross-Sector · Framework",d:"The NIST Cybersecurity Framework 2.0 applies across sectors and sorts security work into six functions: Govern, Identify, Protect, Detect, Respond and Recover. Many OT programmes use it to structure their work and to report to their boards.",u:"https://www.nist.gov/cyberframework"},
+ {n:"ISO/IEC 27001:2022",k:V,s:"ISMS · All Sectors",d:"ISO/IEC 27001 defines an information security management system (ISMS), a set of policies and processes for managing security risk that an organisation can have certified.",u:"https://www.iso.org/standard/27001"},
+ {n:"ISO/IEC 27019",k:V,s:"Energy Utilities",d:"ISO/IEC 27019 adds controls to ISO/IEC 27001 for the process control systems that energy utilities run.",u:"https://www.iso.org/standard/85056.html"},
+ {n:"IEC 62351",k:V,s:"Power Systems",d:"IEC 62351 secures the communication protocols that power systems use, including IEC 61850, IEC 60870-5 and DNP3.",u:"https://webstore.iec.ch/en/publication/6912"},
+ {n:"IEC 61511",k:V,s:"Functional Safety · Process Industries",d:"IEC 61511 covers safety instrumented systems (SIS) in the process industries. Its first part requires a security risk assessment of each SIS, which ties safety engineering to cybersecurity.",u:"https://webstore.iec.ch/en/publication/24241"},
+ {n:"IEC 61508",k:V,s:"Functional Safety · All Industrial Sectors",d:"IEC 61508 is the parent functional safety standard for electrical, electronic and programmable systems. IEC 61511 applies it to the process industries.",u:"https://webstore.iec.ch/en/publication/5515"},
+ {n:"MITRE ATT&CK for ICS",k:V,s:"Threat Knowledge Base",d:"MITRE ATT&CK for ICS catalogues the tactics and techniques that attackers use against industrial control systems. Security teams use it to build detections and to model threats.",u:"https://attack.mitre.org/matrices/ics/"}
+];
+
+const R=[
+ {id:"north-america",name:"North America",col:"#4c6ef5",c:[-98,42],b:"North America regulates OT one sector at a time. Power, pipelines, rail, maritime, water and nuclear each have mandatory rules, and voluntary federal baselines sit on top of them.",
+  items:[
+   {n:"NERC CIP standards",k:M,s:"Bulk Electric System · US, Canadian Provinces, Northern Baja California",d:"NERC CIP applies to the bulk electric system in the US, the Canadian provinces and northern Baja California. Standards CIP-002 through CIP-014 cover how operators categorise assets, protect electronic perimeters, control access, manage changes and secure their supply chain. CIP-015 adds a requirement to monitor network traffic inside the perimeter.",u:"https://www.nerc.com/standards/reliability-standards/cip"}]},
+ {id:"latin-america",name:"Latin America",col:"#12b886",c:[-62,-14],b:"Latin America relies mostly on national cyber laws, with separate rules for the electricity sector in Brazil and Colombia. IEC 62443 and NERC CIP shape practice at utilities and oil and gas operators.",
+  items:[
+   {n:"IEC 62443 and NERC CIP as de facto baselines",k:V,s:"Utilities, Oil and Gas, Mining",d:"Few countries here have laws written for OT. Regulators and operators in utilities, oil and gas, and mining reference IEC 62443 and NERC CIP in contracts and audits instead.",u:"https://www.isa.org/standards/isa-62443-series-of-standards"}]},
+ {id:"europe",name:"Europe",col:"#7048e8",c:[12,50],b:"Europe has the densest set of rules. EU directives set obligations for operators, EU regulations set requirements for the products they buy, and each member state writes the directives into national law. Neighbours such as Serbia, Albania and Moldova are aligning with NIS2.",
+  items:[
+   {n:"NIS2 Directive (EU) 2022/2555",k:M,s:"Energy, Transport, Water, Manufacturing, Chemicals, Food and More",d:"NIS2 applies to operators in energy, transport, water, manufacturing, chemicals, food and other sectors. Article 21 requires risk management measures, and the directive also requires operators to secure their supply chains. Operators must send an early warning within 24 hours of an incident and a full notification within 72 hours, and managers can be held personally liable. NIS2 takes effect through each member state's own law, and by December 2026 only France, Ireland and Spain had no such law in force.",u:"https://eur-lex.europa.eu/eli/dir/2022/2555/oj"},
+   {n:"Cyber Resilience Act (EU) 2024/2847",k:P,s:"Products with Digital Elements · PLCs, HMIs, Gateways, Industrial Software",d:"The Cyber Resilience Act covers products with digital elements, including programmable logic controllers (PLCs), operator screens (HMIs), gateways and industrial software. It requires manufacturers to design these products securely and to handle their vulnerabilities. Reporting duties apply from 11 September 2026, and the main obligations apply from 11 December 2027.",u:"https://eur-lex.europa.eu/eli/reg/2024/2847/oj",product:1},
+   {n:"Critical Entities Resilience Directive (EU) 2022/2557",k:M,s:"Critical Entities in 11 Sectors",d:"The CER Directive covers critical entities in 11 sectors. It requires them to withstand all hazards, physical and operational, and complements the cyber focus of NIS2.",u:"https://eur-lex.europa.eu/eli/dir/2022/2557/oj"},
+   {n:"Network Code on Cybersecurity (EU) 2024/1366",k:P,s:"Electricity · TSOs, DSOs, Generators Affecting Cross-Border Flows",d:"The Network Code on Cybersecurity sets rules for the EU power system. Transmission operators, distribution operators and generators that affect cross-border electricity flows must assess cyber risk and apply a common set of minimum controls. The requirements phase in over several years.",u:"https://eur-lex.europa.eu/eli/reg_del/2024/1366/oj"},
+   {n:"Machinery Regulation (EU) 2023/1230",k:P,s:"Machinery Manufacturers and OEMs",d:"From 20 January 2027, the Machinery Regulation requires manufacturers and OEMs to protect machinery against corruption, including malicious attacks that could make it unsafe.",u:"https://eur-lex.europa.eu/eli/reg/2023/1230/oj",product:1},
+   {n:"Radio Equipment Directive delegated act (EU) 2022/30",k:M,s:"Wireless Devices, Including Industrial IoT",d:"This delegated act sets cybersecurity requirements for wireless devices, including industrial IoT. The requirements have applied since 1 August 2025, and the EN 18031 harmonised standards describe how to meet them.",u:"https://eur-lex.europa.eu/eli/reg_del/2022/30/oj",product:1}]},
+ {id:"russia-central-asia",name:"Russia and Central Asia",col:"#e8590c",c:[70,55],b:"Russia and Central Asia use state-led regimes. Governments sort critical information infrastructure into categories and apply technical requirements from FSTEC, Russia's Federal Service for Technical and Export Control.",
+  items:[
+   {n:"Russian FSTEC and GOST models",k:V,s:"Regional Influence",d:"Several neighbouring states copy the Russian approach to categorisation and certification. International operators in the region also use IEC 62443.",u:"http://publication.pravo.gov.ru/document/0001201803270041"}]},
+ {id:"middle-east",name:"Middle East",col:"#f59f00",c:[45,27],b:"In the Middle East, national cyber authorities issue control sets. Saudi Arabia, Jordan, Oman and Türkiye have rules that name OT or industrial control systems. National oil and gas companies broadly require IEC 62443 from their suppliers.",
+  items:[
+   {n:"IEC 62443 in supplier requirements",k:V,s:"Oil, Gas, Petrochemicals, Utilities",d:"National energy companies in oil, gas, petrochemicals and utilities commonly make IEC 62443 compliance a condition for buying from control system vendors and integrators.",u:"https://www.isa.org/standards/isa-62443-series-of-standards"}]},
+ {id:"asia-pacific",name:"Asia-Pacific",col:"#e64980",c:[112,15],b:"Australia, Singapore and Brunei pair critical infrastructure laws with codes or guides that address OT. India and Pakistan regulate OT in the power sector, China runs state protection schemes, and Japan relies mainly on guidance.",
+  items:[
+   {n:"Principles of Operational Technology Cyber Security (2024)",k:V,s:"Critical Infrastructure Decision Makers",d:"No binding regional rule covers OT here, so the duties come from national law. Australia's cybersecurity agency wrote these six principles with agencies in New Zealand, Japan and other partner countries.",u:"https://www.cyber.gov.au/publication/principles-of-operational-technology-cyber-security"}]},
+ {id:"africa",name:"Africa",col:"#2f9e44",c:[20,2],b:"African countries are still building their regimes, mostly by designating critical infrastructure under cybercrime laws. Utilities, mining companies and oil and gas operators set the pace for OT security practice.",
+  items:[
+   {n:"AU Malabo Convention on Cyber Security and Personal Data Protection",k:M,s:"Ratifying Member States",d:"The African Union's Malabo Convention has been in force since June 2023. It binds only the countries that have ratified it, which commit to building national cybersecurity frameworks and protecting critical infrastructure.",u:"https://au.int/en/treaties/african-union-convention-cyber-security-and-personal-data-protection"}]}
+];
+const RI=Object.fromEntries(R.map(r=>[r.id,r]));
+
+/* r: region. lv: o = names OT or an industrial sector, c = general cyber or critical infrastructure law, g = strategy or cybercrime law only, n = nothing found */
+const C={
+ DZA:{name:"Algeria",r:"africa",lv:"g",items:[
+  {n:"Presidential Decree 20-05 on information systems security (2020)",k:M,s:"Government Bodies and Institutions",d:"The decree sets up Algeria's national framework for securing information systems under the Ministry of National Defence. It creates a national council that approves the security strategy and an agency that coordinates its delivery.",u:"https://www.joradp.dz/FTP/jo-francais/2020/F2020004.pdf"},
+  {n:"Information Systems Security Strategy 2025-2029",k:V,s:"National Strategy",d:"This is Algeria's first national strategy for information systems security. The security agency created by Decree 20-05 leads it.",u:"https://www.aps.dz/fr/algerie/actualite-nationale/mmaq5rbf-le-contenu-de-la-strategie-nationale-de-la-securite-des-systemes-d-information-2025-2029-devoile"}]},
+ AGO:{name:"Angola",r:"africa",lv:"c",items:[
+  {n:"Law 7/17 on the Protection of Networks and Information Systems",k:M,s:"Network Operators, Critical Infrastructure",d:"The law requires operators of networks and critical infrastructure to apply physical and logical security, and to prevent, detect and respond to incidents.",u:"https://apd.ao/fotos/frontend_1/editor2/170216_lei_7-17_de_16_fevereiro-proteccao_sistemas_informaticos.pdf"},
+  {n:"National Cybersecurity Strategy (Presidential Decree 256/25)",k:V,s:"National Strategy",d:"Approved in November 2025, the strategy builds on Law 7/17 and is paired with a new National Cybersecurity Council.",u:"https://inacom.gov.ao/wp-content/uploads/2025/12/doc-2025-12-04T194855.225-1.pdf"}]},
+ BEN:{name:"Benin",r:"africa",lv:"c",items:[
+  {n:"Decree 2023-060 on critical information infrastructure",k:M,s:"Critical Information Infrastructure Operators",d:"The decree approves the national policy for protecting critical information infrastructure. It covers systems whose failure would seriously affect health, safety, security, the economy or the state.",u:"https://sgg.gouv.bj/doc/decret-2023-060/"},
+  {n:"National Digital Security Strategy 2023-2026",k:V,s:"National Strategy",d:"The strategy updates Benin's first plan and includes the protection of critical infrastructure among its priorities.",u:"https://asin.bj/doc/92/download"}]},
+ BWA:{name:"Botswana",r:"africa",lv:"c",items:[
+  {n:"Cybersecurity Act 2025 (Act 21 of 2025)",k:M,s:"Critical Information Infrastructure, Cybersecurity Service Providers",d:"In force since April 2026, the act creates the National Cybersecurity Authority, sets critical infrastructure and incident reporting duties, and regulates cybersecurity services.",u:"https://elaws.gov.bw/principal-legislation/cybersecurity/"},
+  {n:"Cybercrime and Computer Related Crimes Act 2018",k:M,s:"All Organisations",d:"The act criminalises computer offences, including a specific offence for gaining access to critical national infrastructure.",u:"https://www.bocra.org.bw/sites/default/files/documents/18%20Act%2029-06-2018%20Cybercrime%20and%20Computer%20Related%20Crimes.pdf"}]},
+ BFA:{name:"Burkina Faso",r:"africa",lv:"c",items:[
+  {n:"Law 014-2024/ALT on information systems security",k:M,s:"Public Bodies, Critical Infrastructure Operators",d:"The law sets rules for controlling and protecting information systems, managing risks and incidents, and regulating the companies that secure them.",u:"https://anssi.bf/media/attachments/LOI__N_014-2024_ALT_DU_09_JUILLET_2024.pdf"}]},
+ BDI:{name:"Burundi",r:"africa",lv:"g",items:[
+  {n:"Law 1/10 on cybercrime (2022)",k:M,s:"All Organisations, Network Operators",d:"The law punishes computer offences, including attacks on the systems of critical infrastructure. It also requires network operators and service providers to keep their systems secure.",u:"https://arct.gov.bi/wp-content/uploads/2023/08/Burundi-Loi-2022-10-prevention-repression-cybercriminalite.pdf"}]},
+ CPV:{name:"Cabo Verde",r:"africa",lv:"c",items:[
+  {n:"Decree-Law 9/2021 on the cybersecurity legal framework",k:M,s:"Critical Infrastructure, Essential Services, Public Bodies",d:"The decree-law follows the ECOWAS directives and sets security and incident reporting duties for networks and information systems. It also creates the national cybersecurity structure.",u:"https://boe.incv.cv/Bulletins/View/48589"}]},
+ CMR:{name:"Cameroon",r:"africa",lv:"c",items:[
+  {n:"Law 2010/012 on cybersecurity and cybercrime",k:M,s:"Network Operators, Information Systems",d:"The law sets the security framework for electronic networks and information systems and defines computer offences.",u:"https://www.antic.cm/images/stories/laws/Law%20relating%20to%20cybersecurity%20and%20cybercriminality%20in%20Cameroon.pdf"},
+  {n:"Decree 2012/1643/PM on mandatory security audits",k:M,s:"Networks and Information Systems",d:"Networks and information systems in scope must pass a security audit at least once every twelve months, at the owner's expense.",u:"https://www.antic.cm/images/stories/data/IMG/pdf/decrets/Decret-2012-1643-PM-du-14-juin-2012.pdf"}]},
+ CAF:{name:"Central African Republic",r:"africa",lv:"g",items:[
+  {n:"Law 18.002 on electronic communications (2018)",k:M,s:"Telecom Operators",d:"The law governs telecom networks and services and includes provisions on network security and cybercrime. It does not reach other industrial operators.",u:"https://arcep.cf/documents/textes/lois/Loi_18_002_regissant_les_communications_electroniques_en_RCA.pdf"}]},
+ TCD:{name:"Chad",r:"africa",lv:"g",items:[
+  {n:"Law 009/PR/2015 on cybersecurity and cybercrime",k:M,s:"Network and Service Operators",d:"The law sets the security framework for electronic services and networks and defines related offences. A national agency, ANSICE, oversees cybersecurity.",u:"https://arcep.td/sites/default/files/LOI-09.pdf"}]},
+ COM:{name:"Comoros",r:"africa",lv:"c",items:[
+  {n:"Law 21-012/AU on cybersecurity and cybercrime (2021)",k:M,s:"Networks, Information Systems, Critical Infrastructure",d:"The law sets the security framework for networks and information systems, including critical infrastructure and incident reporting, and adds computer offences to the criminal code.",u:"https://justice.gouv.km/texte/decret-n22-003-pr-promulgation-de-la-loi-n21-012-au-relative-a-la-cyber-securite-et-a-la-lutte-contre-la-cybercriminalite/"}]},
+ COG:{name:"Republic of the Congo",r:"africa",lv:"c",items:[
+  {n:"Decree 2025-512 on critical information infrastructure",k:M,s:"Operators of Vital Importance",d:"The decree sets cybersecurity duties for operators of vital importance. The national security agency, ANSSI, designates them sector by sector.",u:"https://sgg.cg/JO/2026/congo-jo-2026-16.pdf"},
+  {n:"Law 26-2020 on cybersecurity",k:M,s:"All Networks and Information Systems",d:"The law sets the national framework for securing information systems and electronic networks.",u:"https://sgg.cg/JO/2020/congo-jo-2020-23.pdf"},
+  {n:"General Security Framework, RGSSI (2026)",k:V,s:"Public Bodies, Operators of Vital Importance",d:"ANSSI's framework lists minimum security rules for public bodies and operators of vital importance.",u:"https://anssi.cg/ressources/article/reglementation/referentiel-general-de-securite-des-systemes-dinformation-rgssi"}]},
+ COD:{name:"Democratic Republic of the Congo",r:"africa",lv:"c",items:[
+  {n:"Digital Code (Ordinance-Law 23/010, 2023)",k:M,s:"Digital Services, Critical Infrastructure",d:"The code regulates digital activities and includes a book on the security and criminal protection of computer systems. Its scope includes critical infrastructure and incident reporting.",u:"https://are.gouv.cd/wp-content/uploads/2023/05/04042023-ORDONNANCE-LOI-23-010-DU-13-MARS-PORTANT-CODE-DU-NUMERIQUE_compressed.pdf"}]},
+ CIV:{name:"Côte d'Ivoire",r:"africa",lv:"c",items:[
+  {n:"Decree 2021-916 on the RGSSI and the critical infrastructure protection plan",k:M,s:"Public Bodies, Private Companies, Critical Infrastructure",d:"The decree makes two documents binding. The RGSSI sets general security rules, and the critical infrastructure protection plan aims to keep essential goods and services available.",u:"https://anssi.gouv.ci/documents/25/d%C3%A9cret_2021-916_du_22_d%C3%A9cembre_2021_RGSSI_et_PPIC_1_0FfYvkc.pdf"},
+  {n:"Decree 2024-958 creating ANSSI",k:M,s:"National Authority",d:"The decree creates the national agency responsible for information systems security, including critical infrastructure.",u:"https://anssi.gouv.ci/documents/39/Decret_N2024-958_du_30_octobre_2024_portant_creation_ANSSI.pdf"}]},
+ DJI:{name:"Djibouti",r:"africa",lv:"c",items:[
+  {n:"Law 195/AN/25 creating the National Cybersecurity Authority",k:M,s:"Critical Infrastructure, Public Bodies",d:"Adopted in December 2025, the law creates an authority under the presidency that defines and implements national cybersecurity policy, including for critical infrastructure and incident reporting.",u:"https://www.journalofficiel.dj/texte-juridique/loi-n195-an-25-9eme-l-portant-creation-de-lautorite-nationale-de-cybersecurite/"},
+  {n:"Law 66/AN/14 on cybersecurity and cybercrime",k:M,s:"All Organisations",d:"Djibouti's first cybercrime law adds computer offences to the penal code.",u:"https://www.journalofficiel.dj/texte-juridique/loi-n66-an-14-7eme-l-relative-au-cyber-securite-et-a-la-lutte-contre-la-cybercriminalite/"}]},
+ EGY:{name:"Egypt",r:"africa",lv:"g",items:[
+  {n:"National Cybersecurity Strategy 2023-2027",k:V,s:"National Strategy, Critical Infrastructure",d:"The Supreme Cybersecurity Council's strategy sets six programmes and covers critical infrastructure.",u:"https://mcit.gov.eg/en/Publication/Publication_Summary/10492"},
+  {n:"Anti-Cyber and Information Technology Crimes Law (Law 175/2018)",k:M,s:"All Organisations",d:"The law punishes offences against networks and information systems. It does not set OT security requirements.",u:"https://fra.gov.eg/regulations/%d9%82%d8%a7%d9%86%d9%88%d9%86-%d8%b1%d9%82%d9%85-175-%d9%84%d8%b3%d9%86%d8%a9-2018/"}]},
+ GNQ:{name:"Equatorial Guinea",r:"africa",lv:"n",items:[]},
+ ERI:{name:"Eritrea",r:"africa",lv:"n",items:[]},
+ SWZ:{name:"Eswatini",r:"africa",lv:"g",items:[
+  {n:"Computer Crime and Cybercrime Act 2022",k:M,s:"All Organisations",d:"The act criminalises attacks on computer systems and gives the Eswatini Communications Commission powers over cybersecurity.",u:"https://esccom.org.sz/wp-content/uploads/2026/02/COMPUTER-CRIME-CYBERCRIME-ACT.pdf"},
+  {n:"National Cybersecurity Strategy 2022-2027",k:V,s:"National Strategy",d:"The strategy covers critical infrastructure protection and was prepared with support from the ITU.",u:"https://esccom.org.sz/wp-content/uploads/2026/02/Eswatini_National_Cybersecurity_Strategy_2022-2027-1.pdf"}]},
+ ETH:{name:"Ethiopia",r:"africa",lv:"c",items:[
+  {n:"Proclamation 1426/2026 on critical infrastructure cybersecurity",k:P,s:"12 Critical Sectors, Including Water, Energy, Transport and Health",d:"The proclamation protects public and private critical infrastructure in twelve sectors. It was adopted in July 2026 and applies from July 2027.",u:"https://insa.gov.et/pdf/critical-infrastructure-cybersecurity-proclamation-no-14262026-1786083598"},
+  {n:"National Cybersecurity Policy (2024)",k:V,s:"National Policy",d:"The policy serves as the national strategy and prioritises critical information infrastructure.",u:"https://insa.gov.et/pdf/fdre-national-cyber-security-policy"}]},
+ GAB:{name:"Gabon",r:"africa",lv:"c",items:[
+  {n:"Law 027/2023 on cybersecurity and cybercrime",k:M,s:"Networks, Information Systems, Critical Infrastructure",d:"The law organises the security of information systems, sets incident reporting duties and defines computer offences.",u:"https://www.journal-officiel.ga/20087-027-2023-/"}]},
+ GMB:{name:"Gambia",r:"africa",lv:"g",items:[
+  {n:"National Cybersecurity Strategy 2022-2026",k:V,s:"National Strategy",d:"The first of the strategy's six pillars is the protection of critical national infrastructure.",u:"https://policies.gov.gm/f/f63f142d-80d4-11ef-b086-029254d29bb1"}]},
+ GHA:{name:"Ghana",r:"africa",lv:"c",items:[
+  {n:"Directive for the Protection of Critical Information Infrastructure (2021)",k:M,s:"CII Owners in 13 Sectors, Including Energy, Water and Transport",d:"The directive sets baseline cybersecurity requirements for designated owners of critical information infrastructure in 13 sectors.",u:"https://csa.gov.gh/resources/Directive_CII.pdf"},
+  {n:"Cybersecurity Act 2020 (Act 1038)",k:M,s:"CII Owners, Cybersecurity Service Providers",d:"The act creates the Cyber Security Authority, governs critical information infrastructure, and sets incident reporting and licensing duties.",u:"https://ghalii.org/akn/gh/act/2020/1038"}]},
+ GIN:{name:"Guinea",r:"africa",lv:"g",items:[
+  {n:"Law 2016/037 on cybersecurity and personal data protection",k:M,s:"Information Systems, Data Controllers",d:"The law combines cybersecurity rules, computer offences and personal data protection.",u:"https://anssi.gov.gn/nproject/loi-l037-2016-relative-a-la-cybersecurite-et-la-protection-des-donnees-a-caractere-personnel/"},
+  {n:"National Cybersecurity Policy and Strategy 2022-2027",k:V,s:"National Strategy",d:"The strategy aims for a resilient Guinean cyberspace by 2027 and covers critical infrastructure.",u:"https://anssi.gov.gn/wp-content/uploads/2025/12/STRATEGIE-CYBERSECURITE-2022-2027-REPUBLIQUE-GUINEE.pdf"}]},
+ GNB:{name:"Guinea-Bissau",r:"africa",lv:"g",items:[
+  {n:"Law 5/2010 on information and communication technologies",k:M,s:"Telecom Operators",d:"This is the country's basic law for information and communication technology. No dedicated cybersecurity law was found.",u:"https://arn.gw/textos-de-referencias-boletim-oficial-no-27-10-julho-de-2013-2/"}]},
+ LSO:{name:"Lesotho",r:"africa",lv:"g",items:[
+  {n:"Computer Crime and Cybersecurity Bill 2024",k:X,s:"All Organisations",d:"The bill before the National Assembly would create computer offences and a cybersecurity framework.",u:"https://nationalassembly.parliament.ls/wp-content/uploads/2024/05/COMPUTER-CRIME-AND-CYBER-SECURITY-BILL-2024.pdf"},
+  {n:"LCA Cybersecurity Regulatory Guidelines (2025)",k:V,s:"Communications Licensees",d:"The communications regulator's guidelines set minimum measures for telecom licensees, based on the NIST Cybersecurity Framework.",u:"https://lca.org.ls/download/cybersecurity-regulatory-guidelines_final/"}]},
+ LBR:{name:"Liberia",r:"africa",lv:"g",items:[
+  {n:"Cybercrime Act 2021",k:M,s:"All Organisations",d:"The act provides for the prevention, detection and prosecution of cybercrime.",u:"https://mopt.gov.lr/wp-content/uploads/2022/06/Final-Version-Cyber-Crime-Act-MOPT.pdf"},
+  {n:"National Digital Strategy 2025-2029",k:V,s:"National Strategy",d:"Digital infrastructure and cybersecurity form the first pillar of the strategy.",u:"https://mopt.gov.lr/wp-content/uploads/2025/11/Liberia-National-Digital-Strategy.pdf"}]},
+ LBY:{name:"Libya",r:"africa",lv:"g",items:[
+  {n:"Law 5/2022 on combating cybercrime",k:M,s:"All Organisations",d:"The House of Representatives' law defines cyber offences and penalties. It sets no security requirements for operators.",u:"https://parliament.ly/wp-content/uploads/2023/03/%D9%82%D8%A7%D9%86%D9%88%D9%86-%D8%B1%D9%82%D9%85-5-%D9%84%D8%B3%D9%86%D8%A9-2022-%D8%A8%D8%B4%D8%A3%D9%86-%D9%85%D9%83%D8%A7%D9%81%D8%AD%D8%A9-%D8%A7%D9%84%D8%AC%D8%B1%D8%A7%D8%A6%D9%85-%D8%A7%D9%84%D8%A7%D9%84%D9%83%D8%AA%D8%B1%D9%88%D9%86%D9%8A%D8%A9.pdf"},
+  {n:"National Cybersecurity Strategy (2022)",k:V,s:"National Strategy",d:"The National Information Security and Safety Authority's strategy covers critical infrastructure.",u:"https://www.itu.int/en/ITU-D/Cybersecurity/Documents/National_Strategies_Repository/National_CyberSecurity_Strategy_Libya_CERT.pdf"}]},
+ MDG:{name:"Madagascar",r:"africa",lv:"g",items:[
+  {n:"Law 2014-006 on combating cybercrime",k:M,s:"All Organisations",d:"The law creates offences against information systems. It sets no security requirements for operators.",u:"https://www.mndpt.gov.mg/wp-content/uploads/2025/07/Loi-n%C2%B02014-006_fr.pdf"}]},
+ MWI:{name:"Malawi",r:"africa",lv:"g",items:[
+  {n:"Electronic Transactions and Cyber Security Act 2016",k:M,s:"All Organisations, Online Services",d:"The act covers electronic transactions, computer offences and the national CERT.",u:"https://malawilii.org/akn/mw/act/2016/33/eng@2017-12-31"},
+  {n:"Cybersecurity Bill 2024",k:X,s:"Critical Information Infrastructure",d:"The draft bill would give the national CERT a legal basis and set a dedicated cybersecurity framework.",u:"https://macra.mw/wp-content/uploads/2024/04/Draft-CyberSecurity-Bill-2024.pdf"}]},
+ MLI:{name:"Mali",r:"africa",lv:"g",items:[
+  {n:"National Cybersecurity Strategy 2026-2030",k:V,s:"National Strategy",d:"Approved by decree in February 2026 with an action plan, the strategy covers critical infrastructure.",u:"https://sgg-mali.ml/JO/2026/mali-jo-2026-04.pdf"},
+  {n:"Ordinance 2026-031 creating ANSSI",k:M,s:"National Authority",d:"The ordinance creates the national agency for information systems security, which takes over the work of Mali-CERT.",u:"https://sgg-mali.ml/JO/2026/mali-jo-2026-24.pdf"},
+  {n:"Law 2019-056 on cybercrime",k:M,s:"All Organisations",d:"The law defines cyber offences and the procedure for prosecuting them.",u:"https://sgg-mali.ml/JO/2019/mali-jo-2019-43.pdf"}]},
+ MRT:{name:"Mauritania",r:"africa",lv:"g",items:[
+  {n:"Law 2016-007 on cybercrime",k:M,s:"All Organisations",d:"The law punishes attacks on systems and data and mentions critical infrastructure. It sets no OT security requirements.",u:"https://mtnima.gov.mr/sites/default/files/loi_2016_-_007_relative_la_cybercriminalite.pdf"}]},
+ MUS:{name:"Mauritius",r:"africa",lv:"c",items:[
+  {n:"Critical Information Infrastructure Designation Regulations 2026",k:M,s:"CII Owners, Including Energy, Finance and Telecom",d:"In force since June 2026, the regulations set how critical information infrastructure is designated in named sectors.",u:"https://mitci.govmu.org/mitci/wp-content/uploads/2026/06/113_The-Cybersecurity-and-Cybercrime_Critical-Information-Infrastructure-Designation_Reg-2026.pdf"},
+  {n:"Cybersecurity and Cybercrime Act 2021",k:M,s:"CII Owners, All Organisations",d:"The act creates the National Cybersecurity Committee and the framework for protecting critical information infrastructure.",u:"https://mitci.govmu.org/mitci/wp-content/uploads/2025/05/Cybersecurity-and-Cybercrime-Act-2021.pdf"}]},
+ MAR:{name:"Morocco",r:"africa",lv:"c",items:[
+  {n:"Law 05-20 on cybersecurity (2020)",k:M,s:"Public Bodies, Critical Infrastructure, Telecom Operators",d:"The law sets security rules for the information systems of public bodies and critical infrastructure. The DGSSI, the national security directorate, enforces it.",u:"https://www.dgssi.gov.ma/fr/textes-legislatifs-et-reglementaires/loi-ndeg-05-20-relative-la-cybersecurite/"},
+  {n:"Decree 2-21-406 implementing Law 05-20",k:M,s:"Critical Infrastructure",d:"The decree names the DGSSI as national authority and details how Law 05-20 applies.",u:"https://www.dgssi.gov.ma/fr/textes-legislatifs-et-reglementaires/decret-ndeg-2-21-406-du-4-hija-1442-15-juillet-2021-pris-pour/"},
+  {n:"National Directive on Information Systems Security, DNSSI (2023)",k:M,s:"Public Bodies, Critical Infrastructure",d:"The directive lists the minimum security rules that public bodies and critical infrastructure must apply.",u:"https://www.dgssi.gov.ma/fr/publications/directive-nationale-de-la-securite-des-systemes-dinformation-dnssi/"}]},
+ MOZ:{name:"Mozambique",r:"africa",lv:"c",items:[
+  {n:"Cybersecurity Law (Law 13/2026)",k:M,s:"Critical Infrastructure, Networks, Public Bodies",d:"In force since September 2026, the law protects networks, information systems and critical infrastructure and sets incident reporting duties under a national council.",u:"https://intic.gov.mz/wp-content/uploads/2026/07/A-LEI-No-13-2026-SEGURANC%CC%A7A-CIBERNE%CC%81TICA-BR_123_I_SE%CC%81RIE__2026.pdf"}]},
+ NAM:{name:"Namibia",r:"africa",lv:"g",items:[
+  {n:"National Cybersecurity Strategy 2022-2027",k:V,s:"National Strategy",d:"The strategy was prepared with Commonwealth support and covers critical infrastructure.",u:"https://nam-csirt.na/download/national-cybersecurity-strategy-awareness-raising-plan-2022-2027/"},
+  {n:"Electronic Transactions and Cybercrime Bill",k:X,s:"All Organisations",d:"The cybercrime part of this earlier bill has not become law. Electronic transactions are covered by a separate act from 2019.",u:"https://ictpolicyafrica.org/en/document/ggel4vdlal?page=1"}]},
+ NER:{name:"Niger",r:"africa",lv:"g",items:[
+  {n:"Law 2019-33 on cybercrime",k:M,s:"All Organisations",d:"The law defines offences against computer systems and data.",u:"https://mcnti.gouv.ne/ova_doc/loi_2019-33_portant-repression-de-la-cybercriminalite-au-niger_-vf/"},
+  {n:"Decree 2026-311 creating the Information Society Agency",k:M,s:"National Authority",d:"The decree creates the agency that runs national digital programmes, with tasks that include cybersecurity and critical infrastructure.",u:"https://mcnti.gouv.ne/wp-content/uploads/2026/08/DECRET-N%C2%B0-2026-311-CREATION-ANSI-1.pdf"}]},
+ RWA:{name:"Rwanda",r:"africa",lv:"g",items:[
+  {n:"National Cybersecurity Strategy 2024-2029",k:V,s:"National Strategy, Critical Infrastructure",d:"Rwanda's second strategy is led by the National Cyber Security Authority and covers critical infrastructure.",u:"https://cyber.gov.rw/fileadmin/Cyber/Documents/NCS_Rwanda-2024_2029.pdf"},
+  {n:"Law 60/2018 on cyber crimes",k:M,s:"All Organisations, Service Providers",d:"The law punishes cyber offences and requires communications providers to report misuse of their systems.",u:"https://cyber.gov.rw/fileadmin/Cyber/Documents/Cyber_Crimes_Law__2_.pdf"}]},
+ STP:{name:"São Tomé and Príncipe",r:"africa",lv:"g",items:[
+  {n:"Law 15/2017 on cybercrime",k:M,s:"All Organisations",d:"The law sets out cyber offences and rules for electronic evidence.",u:"https://cipstp.st/wp-content/uploads/2018/03/Lei_15_2017-Lei-sobre-Cibercrime.pdf"}]},
+ SEN:{name:"Senegal",r:"africa",lv:"g",items:[
+  {n:"National Cybersecurity Strategy (SNC2022)",k:V,s:"National Strategy",d:"The strategy covered the period to 2022 and included critical infrastructure. No successor was found.",u:"https://www.itu.int/en/ITU-D/Cybersecurity/Documents/National_Strategies_Repository/Senegal+Cyber+Security+Strategy.pdf"}]},
+ SYC:{name:"Seychelles",r:"africa",lv:"g",items:[
+  {n:"Cybercrimes and Other Related Crimes Act 2021",k:M,s:"All Organisations",d:"The act replaced the 1998 computer misuse law and punishes attacks on computer systems.",u:"https://www.gazette.sc/sites/default/files/2021-12/Act%2059%20-%20Cybercrimes%20and%20other%20Related%20Crimes%20Act%202021.pdf"}]},
+ SLE:{name:"Sierra Leone",r:"africa",lv:"c",items:[
+  {n:"Cyber Security and Crime Act 2021",k:M,s:"Critical National Information Infrastructure",d:"The act creates the national incident response centre and lets the president designate critical national information infrastructure.",u:"https://sierralii.gov.sl/akn/sl/act/2021/7/eng@2021-11-25"}]},
+ SOM:{name:"Somalia",r:"africa",lv:"c",items:[
+  {n:"NCA Cybersecurity Compliance Framework (2026)",k:P,s:"Critical Information Infrastructure Operators",d:"The National Communications Authority's framework sets baseline controls for public and private operators of critical information infrastructure. It was adopted in June 2026.",u:"https://nca.gov.so/uploads/documents/regulations/national-cybersecurity-compliance-framework.pdf"},
+  {n:"NCA Cybersecurity Risk Management Framework (2026)",k:P,s:"Critical Information Infrastructure Operators",d:"This companion framework sets the method operators must use to assess and treat risk.",u:"https://nca.gov.so/uploads/documents/regulations/national-cybersecurity-risk-management-framework.pdf"}]},
+ SSD:{name:"South Sudan",r:"africa",lv:"g",items:[
+  {n:"Penal Code Act 2008, computer offences",k:M,s:"All Organisations",d:"Sections 388 onwards punish unauthorised access to computers and networks. No dedicated cybersecurity framework was found.",u:"http://www.wipo.int/edocs/lexdocs/laws/en/ss/ss014en.pdf"}]},
+ SDN:{name:"Sudan",r:"africa",lv:"g",items:[
+  {n:"Informatic Crimes (Amendment) Act 2020",k:M,s:"All Organisations",d:"The act amends the 2018 cybercrime law and raises its penalties. It sets no security requirements for operators.",u:"https://www.moj.gov.sd/files/download/204"}]},
+ TGO:{name:"Togo",r:"africa",lv:"c",items:[
+  {n:"Law 2018-026 on cybersecurity and cybercrime",k:M,s:"Operators of Essential Services, Information Systems",d:"The law sets the national cybersecurity framework, including critical infrastructure, and defines computer offences.",u:"https://ancy.gouv.tg/wp-content/uploads/2022/02/Loi_n2018-026_du_07_decembre_2018_cybersecurite_et_cybercriminalite.pdf"},
+  {n:"National Cybersecurity Strategy 2024-2028",k:V,s:"National Strategy",d:"The national agency, ANCy, leads a strategy that covers critical infrastructure.",u:"https://ancy.gouv.tg/wp-content/uploads/2024/05/TOGO_STRATEGIE-NATIONALE-DE-CYBERSECURITE_PUBLIC-1.pdf"}]},
+ TUN:{name:"Tunisia",r:"africa",lv:"c",items:[
+  {n:"Decree-Law 2023-17 on cybersecurity",k:M,s:"Public Bodies, Critical Infrastructure, Telecom",d:"In force since September 2023, the decree-law creates the National Cybersecurity Agency and replaces the 2004 security law.",u:"https://www.ancs.tn/sites/default/files/2024-04/Decret-loi2023_17_0.pdf"},
+  {n:"National Cybersecurity Strategy 2026-2030",k:V,s:"National Strategy",d:"The strategy succeeds the 2020-2025 plan and covers critical infrastructure.",u:"https://www.ancs.tn/fr/strategie-cybersecurite-2026-2030-fr"}]},
+ UGA:{name:"Uganda",r:"africa",lv:"g",items:[
+  {n:"Computer Misuse Act (Cap. 96)",k:M,s:"All Organisations",d:"The act protects information systems and punishes computer misuse.",u:"https://www.nita.go.ug/sites/default/files/2026-09/Computer%20Misuse%20Act%20Cap%2096.pdf"},
+  {n:"National Cybersecurity Strategy 2022-2026",k:V,s:"National Strategy",d:"The strategy's six tasks include threat preparedness and cover critical infrastructure.",u:"https://ict.go.ug/resources/documents/strategies-and-frameworks"}]},
+ TZA:{name:"Tanzania",r:"africa",lv:"g",items:[
+  {n:"Cybercrimes Act 2015",k:M,s:"All Organisations",d:"The act criminalises attacks on computer systems and refers to critical information infrastructure.",u:"https://tanzlii.org/akn/tz/act/2015/14/eng@2015-05-22"},
+  {n:"Government Cyber Security Strategy 2022-2027",k:V,s:"Public Institutions",d:"The strategy gives all public institutions a framework for managing cybersecurity.",u:"https://www.ega.go.tz/uploads/publications/sw-1698048052-GOVERNMENT%20CYBER%20SECURITY%20STRATEGY%202022.pdf"}]},
+ ZMB:{name:"Zambia",r:"africa",lv:"c",items:[
+  {n:"Cyber Security Act 2025",k:M,s:"Critical Information Infrastructure, Cybersecurity Service Providers",d:"The act creates the Zambia Cyber Security Agency and governs how critical information infrastructure is designated, registered and protected.",u:"https://zambialii.org/akn/zm/act/2025/3/eng@2025-04-15"},
+  {n:"Cyber Crimes Act 2025",k:M,s:"All Organisations",d:"The act punishes cyber offences and replaces the criminal provisions of the 2021 law.",u:"https://zambiapolice.gov.zm/wp-content/uploads/2025/05/Acts-No.-4-of-2025-The-Cyber-Crimes.pdf"}]},
+ ZWE:{name:"Zimbabwe",r:"africa",lv:"g",items:[
+  {n:"Cyber and Data Protection Act 2021",k:M,s:"All Organisations, Data Controllers",d:"The act combines data protection with cyber offences.",u:"https://www.potraz.gov.zw/wp-content/uploads/2022/02/Data-Protection-Act-5-of-2021.pdf"},
+  {n:"National ICT Policy 2022-2027",k:V,s:"National Policy",d:"The policy guides the digital sector and covers critical infrastructure.",u:"https://www.ictministry.gov.zw/api/documents/5/download"}]},
+ MEX:{name:"Mexico",r:"latin-america",lv:"g",items:[
+  {n:"National Cybersecurity Plan 2025-2030",k:V,s:"Federal Government",d:"The plan sets up a national security operations centre and a federal incident response team. Mexico has no general cybersecurity law for critical infrastructure.",u:"https://www.gob.mx/atdt/agendas/2030/ciberseguridad"},
+  {n:"General Cybersecurity Policy for the Federal Public Administration (2025)",k:M,s:"Federal Agencies and Entities",d:"The policy is binding on federal agencies and entities and covers governance, risk management and incident reporting.",u:"https://dof.gob.mx/nota_detalle.php?codigo=5776454&fecha=17/12/2025"}]},
+ GTM:{name:"Guatemala",r:"latin-america",lv:"c",items:[
+  {n:"Cybersecurity Framework Law (Decree 26-2026)",k:P,s:"Critical Infrastructure, Public Bodies",d:"Signed in November 2026, the law creates a National Cybersecurity Council and covers critical infrastructure and cybercrime.",u:"https://dca.gob.gt/noticias-guatemala-diario-centro-america/arevalo-sanciona-la-ley-marco-de-ciberseguridad/"}]},
+ BLZ:{name:"Belize",r:"latin-america",lv:"g",items:[
+  {n:"Cybercrime Act 2020",k:M,s:"All Organisations",d:"The act creates computer offences and rules for electronic evidence.",u:"https://agm.gov.bz/uploads/laws/63976d192f056_CAP_106.01_Cybercrime_Act.pdf"}]},
+ HND:{name:"Honduras",r:"latin-america",lv:"g",items:[
+  {n:"Criminal Code, Title XXII on network and system security (2020)",k:M,s:"All Organisations",d:"The code punishes unauthorised access to computer systems. No dedicated cybersecurity framework was found.",u:"https://tsc.gob.hn/biblioteca/index.php/codigos/830-codigo-penal-2019"}]},
+ SLV:{name:"El Salvador",r:"latin-america",lv:"c",items:[
+  {n:"Cybersecurity and Information Security Law (Decree 143, 2024)",k:M,s:"Public Institutions, Entities Affecting Critical Infrastructure",d:"The law creates the State Cybersecurity Agency and applies to public institutions and to entities that affect critical infrastructure.",u:"https://www.jurisprudencia.gob.sv/DocumentosBoveda/D/2/2020-2029/2024/11/106600.PDF"}]},
+ NIC:{name:"Nicaragua",r:"latin-america",lv:"g",items:[
+  {n:"Special Cybercrime Law (Law 1042, 2020)",k:M,s:"All Organisations",d:"The law defines cyber offences. It sets no security requirements for operators.",u:"http://legislacion.asamblea.gob.ni/normaweb.nsf/($All)/803E7C7FBCF44D7706258611007C6D87?OpenDocument"},
+  {n:"National Cybersecurity Strategy 2020-2025",k:V,s:"National Strategy",d:"The strategy was approved by presidential decree in September 2020.",u:"http://legislacion.asamblea.gob.ni/normaweb.nsf/b92aaea87dac762406257265005d21f7/bed236921a6bc847062585f30068db3e?"}]},
+ CRI:{name:"Costa Rica",r:"latin-america",lv:"g",items:[
+  {n:"Decree 45061-MICITT on cybersecurity governance (2025)",k:M,s:"Central Government",d:"The decree sets cybersecurity governance and incident reporting for the central administration, under the Cybersecurity Directorate.",u:"https://www.imprentanacional.go.cr/pub/2025/06/26/ALCA78_26_06_2025.pdf"},
+  {n:"National Cybersecurity Strategy 2023-2027",k:V,s:"National Strategy",d:"Written after the 2022 ransomware attacks, the strategy includes stronger infrastructure protection among its five pillars.",u:"https://micitt.go.cr/sites/default/files/2023-11/NCS%20Costa%20Rica%20-%2010Nov2023%20SPA.pdf"}]},
+ PAN:{name:"Panama",r:"latin-america",lv:"g",items:[
+  {n:"National Cybersecurity Strategy 2021-2024",k:V,s:"National Strategy, Critical Infrastructure",d:"The strategy replaced a 2013 plan for critical infrastructure protection. Its term has ended and no successor was found.",u:"https://www.gacetaoficial.gob.pa/pdfTemp/29434_A/88864.pdf"}]},
+ CUB:{name:"Cuba",r:"latin-america",lv:"c",items:[
+  {n:"Decree 360/2019 on ICT security and critical infrastructure",k:M,s:"ICT Operators, Critical ICT Infrastructure",d:"The decree sets the legal framework for the secure use of information technology and the defence of national cyberspace, including critical infrastructure.",u:"https://www.gacetaoficial.gob.cu/es/decreto-360-de-2019-de-consejo-de-ministros"}]},
+ JAM:{name:"Jamaica",r:"latin-america",lv:"g",items:[
+  {n:"Cybercrimes Act 2015",k:M,s:"All Organisations",d:"The act punishes attacks on computers and data, with heavier penalties for protected computers.",u:"https://japarliament.gov.jm/attachments/article/341/The%20Cybercrimes%20Act,%202015-final%20No.31.pdf"}]},
+ HTI:{name:"Haiti",r:"latin-america",lv:"n",items:[]},
+ DOM:{name:"Dominican Republic",r:"latin-america",lv:"g",items:[
+  {n:"Decree 685-22 on public sector cybersecurity",k:M,s:"Executive Branch Bodies",d:"The decree requires executive branch bodies to adopt cybersecurity policies, manage risk and report incidents.",u:"https://cncs.gob.do/wp-content/uploads/2022/12/Decreto-685-22.pdf"},
+  {n:"National Cybersecurity Strategy 2030 (Decree 313-22)",k:V,s:"National Strategy",d:"The strategy runs to the end of 2030 and covers critical infrastructure.",u:"https://cncs.gob.do/decreto-313-22"}]},
+ BHS:{name:"Bahamas",r:"latin-america",lv:"g",items:[
+  {n:"Computer Misuse Act 2003",k:M,s:"All Organisations",d:"The act punishes unauthorised access to and modification of computers and data.",u:"https://laws.bahamas.gov.bs/cms/images/LEGISLATION/PRINCIPAL/2003/2003-0002/2003-0002_1.pdf"}]},
+ TTO:{name:"Trinidad and Tobago",r:"latin-america",lv:"g",items:[
+  {n:"Computer Misuse Act 2000",k:M,s:"All Organisations",d:"The act punishes unauthorised access, interception and obstruction of computers. It sets no requirements for the country's oil, gas and petrochemical plants.",u:"https://www.ttparliament.org/publication/the-computer-misuse-act-2000/"},
+  {n:"National Cyber Security Strategy (2012)",k:V,s:"National Strategy",d:"The strategy covers critical infrastructure and governance. No newer version was found.",u:"https://ttcsirt.gov.tt/national-cyber-security-strategy/"}]},
+ BRB:{name:"Barbados",r:"latin-america",lv:"g",items:[
+  {n:"Computer Misuse Act 2005",k:M,s:"All Organisations",d:"The act punishes illegal access to and interference with computer systems.",u:"https://www.barbadosparliament-laws.com/uploads/Barbados-cs/Computer_Misuse.pdf"}]},
+ ATG:{name:"Antigua and Barbuda",r:"latin-america",lv:"g",items:[
+  {n:"Electronic Crimes Act 2013",k:M,s:"All Organisations",d:"The act punishes attacks on electronic systems and mentions critical infrastructure.",u:"http://laws.gov.ag/wp-content/uploads/2019/02/a2013-14.pdf"}]},
+ DMA:{name:"Dominica",r:"latin-america",lv:"n",items:[]},
+ GRD:{name:"Grenada",r:"latin-america",lv:"g",items:[
+  {n:"Electronic Crimes Act 2013",k:M,s:"All Organisations",d:"The act punishes unauthorised access to and interference with systems and data.",u:"https://grenadaparliament.gd/wp-content/uploads/2021/08/Act-No.-23-of-2013-Electronic-Crimes-Act.pdf"}]},
+ KNA:{name:"Saint Kitts and Nevis",r:"latin-america",lv:"g",items:[
+  {n:"Electronic Crimes Act 2009",k:M,s:"All Organisations",d:"The act punishes illegal access, interference and interception.",u:"https://lawcommission.gov.kn/wp-content/documents/Act17TOC/Ch-04_41-Electronic-Crimes-Act.pdf"}]},
+ LCA:{name:"Saint Lucia",r:"latin-america",lv:"g",items:[
+  {n:"Computer Misuse Act 2011",k:M,s:"All Organisations",d:"The act protects computer systems and data and punishes their misuse.",u:"https://attorneygeneralchambers.com/laws-of-saint-lucia/computer-misuse-act"}]},
+ VCT:{name:"Saint Vincent and the Grenadines",r:"latin-america",lv:"g",items:[
+  {n:"Cybercrime Act 2016",k:M,s:"All Organisations",d:"The act defines computer offences, including those that affect critical infrastructure.",u:"https://assembly.gov.vc/assembly/images/ActsBillsPolicies/SVG_Cybercrime_Act_2016.pdf"}]},
+ COL:{name:"Colombia",r:"latin-america",lv:"o",items:[
+  {n:"CNO Acuerdo 1960 cybersecurity guide (2025)",k:M,s:"Electricity Generators, Transmission and Distribution Operators",d:"Colombia's grid operating council sets the cybersecurity guide for every agent in the national interconnected system. This version was issued in April 2025 and replaced Acuerdo 1502.",u:"https://www.cno.org.co/content/acuerdo-1960-por-el-cual-se-aprueba-la-actualizacion-de-la-guia-de-ciberseguridad-y-se"},
+  {n:"Decree 338 of 2022 on digital security governance",k:M,s:"Critical Cyber Infrastructure, Essential Services",d:"The decree sets rules for identifying critical cyber infrastructure and essential services, managing risk and responding to incidents.",u:"https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=181866"},
+  {n:"National Digital Security Strategy 2025-2027",k:V,s:"National Strategy",d:"The strategy's objectives include protecting critical infrastructure and essential services.",u:"https://www.mintic.gov.co/portal/715/w3-article-403023.html"}]},
+ VEN:{name:"Venezuela",r:"latin-america",lv:"g",items:[
+  {n:"Infogovernment Law (2013)",k:M,s:"Public Sector",d:"The law governs information technology in the public sector and organises the national information security system.",u:"https://www.suscerte.gob.ve/wp-content/uploads/2024/02/GO-40274-Ley-de-Infogobierno.pdf"},
+  {n:"Special Law against Computer Crimes (2001)",k:M,s:"All Organisations",d:"The law punishes unauthorised access, sabotage and damage to systems.",u:"https://conatel.gob.ve/wp-content/uploads/2024/08/PDF-Ley-Especial-contra-los-Delitos-Informaticos.pdf"}]},
+ GUY:{name:"Guyana",r:"latin-america",lv:"g",items:[
+  {n:"Cybercrime Act 2018",k:M,s:"All Organisations",d:"The act creates cyber offences, including offences that affect critical infrastructure.",u:"https://www.parliament.gov.gy/documents/acts/17173-17173-act_no._16_of_2018_(1).pdf"}]},
+ SUR:{name:"Suriname",r:"latin-america",lv:"g",items:[
+  {n:"Criminal Code amendment on computer offences (2015)",k:M,s:"All Organisations",d:"The amendment made hacking and related acts criminal offences. No dedicated cybersecurity framework was found.",u:"https://www.dna.sr/wetgeving/surinaamse-wetten/wijzigingen-na-2005/wet-wijz-wetboek-van-strafrecht-30-maart-2015/"}]},
+ ECU:{name:"Ecuador",r:"latin-america",lv:"c",items:[
+  {n:"Organic Law for the Strengthening of Cybersecurity (2026)",k:M,s:"Critical Infrastructure, Public and Private Entities",d:"In force since May 2026, the law names the telecommunications ministry as lead authority and covers minimum standards, critical infrastructure and incident reporting.",u:"https://www.asambleanacional.gob.ec/es/system/files/ro_29.pdf"}]},
+ PER:{name:"Peru",r:"latin-america",lv:"g",items:[
+  {n:"National Cybersecurity Strategy 2026-2030",k:V,s:"National Strategy, Critical Assets",d:"Approved in November 2026, the strategy sets six objectives that include stronger national capability to prevent, detect and recover from incidents.",u:"https://www.gob.pe/institucion/pcm/normas-legales/8856612-384-2026-pcm"},
+  {n:"Cyber Defence Law (Law 30999, 2019)",k:M,s:"Armed Forces, Critical Assets",d:"The law gives the armed forces the task of defending national interests and critical assets in cyberspace.",u:"https://cdn.www.gob.pe/uploads/document/file/1671813/Ley%20N%C2%B030999%2C%20Ley%20de%20Ciberdefensa.pdf"}]},
+ BOL:{name:"Bolivia",r:"latin-america",lv:"g",items:[
+  {n:"Supreme Decree 2514 creating AGETIC and the incident centre (2015)",k:M,s:"Public Sector",d:"The decree creates the e-government agency and the national Computer Incident Management Centre.",u:"https://www.gacetaoficialdebolivia.gob.bo/gob-normas/edicion/789NEC#norma-153315"},
+  {n:"Institutional information security plan guidelines (2017)",k:V,s:"Public Sector",d:"The guidelines explain how public entities should write and apply their security plans.",u:"https://www.cgii.gob.bo/informacion-pisi"}]},
+ PRY:{name:"Paraguay",r:"latin-america",lv:"g",items:[
+  {n:"National Cybersecurity Strategy 2025-2028",k:V,s:"National Strategy",d:"The strategy aims to protect digital services and critical infrastructure and to improve incident response.",u:"https://mitic.gov.py/eoj0cad9uplo/2025/05/ENC-Paraguay-2025-2028-Mayo-20251558.pdf"},
+  {n:"Law 4439/2011 on computer crimes",k:M,s:"All Organisations",d:"The law adds computer offences to the criminal code.",u:"https://www.bacn.gov.py/leyes-paraguayas/3777/ley-n-4439-modifica-y-amplia-varios-articulos-de-la-ley-n-1160-97-codigo-penal-br"}]},
+ URY:{name:"Uruguay",r:"latin-america",lv:"c",items:[
+  {n:"Law 20.212, Articles 78-84 on cybersecurity (2023)",k:M,s:"Public Entities, Private Entities in Critical Sectors",d:"Public bodies and private entities linked to critical services must protect their critical information assets under Agesic's guidelines and report incidents.",u:"https://www.impo.com.uy/bases/leyes/20212-2023"},
+  {n:"National Cybersecurity Strategy 2024-2030",k:V,s:"National Strategy",d:"The strategy's eight pillars include critical information infrastructure.",u:"https://www.gub.uy/agencia-gobierno-electronico-sociedad-informacion-conocimiento/comunicacion/publicaciones/estrategia-nacional-ciberseguridad-del-uruguay-2024-2030/estrategia-0"}]},
+ ARG:{name:"Argentina",r:"latin-america",lv:"g",items:[
+  {n:"National Cybersecurity Strategy (Resolution 44/2023)",k:V,s:"National Strategy",d:"The strategy's eight objectives include protecting critical infrastructure and public services.",u:"https://www.argentina.gob.ar/normativa/nacional/norma-389245/texto"},
+  {n:"Decree 941/2025 creating the National Cybersecurity Centre",k:M,s:"National Authority",d:"The decree separates cybersecurity from intelligence work and creates a dedicated national centre.",u:"https://www.argentina.gob.ar/normativa/nacional/norma-422011/texto"},
+  {n:"Administrative Decision 641/2021 on minimum security requirements",k:M,s:"National Public Sector",d:"National public bodies must approve a security plan and meet minimum information security requirements.",u:"https://www.argentina.gob.ar/normativa/nacional/norma-351345/texto"}]},
+ KWT:{name:"Kuwait",r:"middle-east",lv:"c",items:[
+  {n:"Decree 37/2022 creating the National Cyber Security Center",k:M,s:"Critical Infrastructure, Public and Private Bodies",d:"The decree creates the national centre that sets cybersecurity policies and standards and implements the national strategy. A 2023 decision added a national framework for cybersecurity governance.",u:"https://www.cmgs.gov.kw/DecreesDetails?enc=NQn04F73BJRLsBb9GlhIjIYCe/mt/yAzdC/wtLsAKtkjvo2C5rvt1ZG3Utq/tcDp"}]},
+ BHR:{name:"Bahrain",r:"middle-east",lv:"g",items:[
+  {n:"National Cybersecurity Strategy 2025-2028",k:V,s:"Critical National Infrastructure, SMEs",d:"The strategy's first pillar is cyber resilience, which includes critical national infrastructure.",u:"https://sdgs.gov.bh/PDFfiles/EN/Policies/Cyber_Security_EN.pdf"},
+  {n:"Decree 65/2020 on the National Cyber Security Center",k:M,s:"National Authority",d:"The decree places the national centre within the Ministry of Interior.",u:"https://www.lloc.gov.bh/Legislation/id/D6520"}]},
+ OMN:{name:"Oman",r:"middle-east",lv:"o",items:[
+  {n:"SCADA and DCS Cyber Security Standard",k:M,s:"Electricity Licensees, Industrial Control Systems",d:"The electricity regulator, now the Authority for Public Services Regulation, requires licensees to meet baseline security rules for SCADA and distributed control systems and to report on compliance every year.",u:"https://www.scribd.com/document/454081221/aer439-pdf"},
+  {n:"Royal Decree 64/2020 on the Cyber Defence Centre",k:M,s:"Critical Infrastructure, Government",d:"The decree creates the Cyber Defence Centre, Oman's authority for cyber defence, and covers incident reporting.",u:"https://mjla.gov.om/laws/ar/1/show/174"}]},
+ JOR:{name:"Jordan",r:"middle-east",lv:"o",items:[
+  {n:"Critical Infrastructure Cyber Security Controls, CICSC",k:M,s:"Critical Infrastructure Operators, IT and OT",d:"The National Cyber Security Center's catalogue holds 405 controls for the IT and OT of critical infrastructure. It is tailored from NIST SP 800-53 and SP 800-82.",u:"https://www.ncsc.jo/ebv4.0/root_storage/ar/eb_list_page/cicsc_controls-0.pdf"},
+  {n:"Cyber Security Law (Law 16 of 2019)",k:M,s:"All Organisations, Critical Infrastructure",d:"The law creates the National Cyber Security Council and Center and gives them power to approve standards and handle incidents.",u:"https://modee.gov.jo/ebv4.0/root_storage/en/eb_list_page/cybersecurity_law_no_16_of_2019.pdf"},
+  {n:"Cyber Incident Response and Reporting Policy (2025)",k:M,s:"All Organisations",d:"The policy sets the channels, deadlines and roles for reporting cyber incidents.",u:"https://www.ncsc.jo/ebv4.0/root_storage/ar/eb_list_page/cs_incident_response_and_reporting_policy_2025-0.pdf"}]},
+ LBN:{name:"Lebanon",r:"middle-east",lv:"g",items:[
+  {n:"Law 81/2018 on electronic transactions and personal data",k:M,s:"All Organisations, Service Providers",d:"The law covers electronic transactions, personal data and computer offences. It sets no requirements for industrial operators.",u:"https://www.lp.gov.lb/LawDetails.aspx?Id=1793"}]},
+ IRQ:{name:"Iraq",r:"middle-east",lv:"g",items:[
+  {n:"Iraqi Cybersecurity Strategy",k:V,s:"National Strategy, Critical Infrastructure",d:"The strategy sets out Iraq's aims for protecting national assets in cyberspace. No cybersecurity law was found.",u:"https://www.itu.int/en/ITU-D/Cybersecurity/Documents/National_Strategies_Repository/00056_06_iraqi-cybersecurity-strategy.pdf"}]},
+ IRN:{name:"Iran",r:"middle-east",lv:"g",items:[
+  {n:"Computer Crimes Law (2009)",k:M,s:"All Organisations",d:"The law punishes unauthorised access, interception and interference with systems. No published OT rule was found.",u:"https://sherloc.unodc.org/cld/document/irn/2009/computer_crimes_act.html"}]},
+ SYR:{name:"Syria",r:"middle-east",lv:"g",items:[
+  {n:"Law 20/2022 on information crime",k:M,s:"All Organisations, Online Service Providers",d:"The law reorganises the criminal rules on information crime and sets duties for online service providers.",u:"https://archive.sana.sy/%D8%A7%D9%84%D8%B1%D8%A6%D9%8A%D8%B3-%D8%A7%D9%84%D8%A3%D8%B3%D8%AF-%D9%8A%D8%B5%D8%AF%D8%B1-%D9%82%D8%A7%D9%86%D9%88%D9%86%D8%A7%D9%8B-%D8%AE%D8%A7%D8%B5%D8%A7%D9%8B-%D8%A8%D8%A7%D9%84%D8%AC%D8%B1"}]},
+ YEM:{name:"Yemen",r:"middle-east",lv:"n",items:[]},
+ PSE:{name:"Palestine",r:"middle-east",lv:"c",items:[
+  {n:"Decree-Law 8/2026 creating the National Cybersecurity Authority",k:M,s:"Critical Infrastructure, Public Bodies",d:"The decree-law creates an authority that prepares and oversees the national cybersecurity strategy, with duties on critical infrastructure and incident reporting.",u:"https://mjr.ogb.gov.ps/Decrees/Details/34251"},
+  {n:"Decree-Law 10/2018 on cybercrime",k:M,s:"All Organisations",d:"The decree-law defines cyber offences.",u:"https://mjr.ogb.gov.ps/Decrees/Details/29068"}]},
+ AFG:{name:"Afghanistan",r:"asia-pacific",lv:"g",items:[
+  {n:"National Cybersecurity Strategy (2014)",k:V,s:"National Strategy",d:"The strategy was written under an earlier government. No newer document was found.",u:"https://mcit.gov.af/sites/default/files/2018-12/National%20Cybersecurity%20Strategy%20of%20Afghanistan%20%28November2014%29.pdf"}]},
+ PAK:{name:"Pakistan",r:"asia-pacific",lv:"o",items:[
+  {n:"NEPRA Security of Information Technology and Operational Technology Regulations 2022",k:M,s:"Power Sector Licensees",d:"The power regulator's rules bind licensees to secure both IT and OT. They must appoint a chief information security officer, keep security policies and report attacks.",u:"https://nepra.org.pk/Legislation/3-Reg/3.30%20%20NEPRA%20Security%20of%20Information%20Technology%20and%20Operational%20Technology%20Regulations%202022/IT%20AND%20OT%20complaince%20sheet.pdf"},
+  {n:"Pakistan Information Security Framework, PISF-2026",k:P,s:"Entities in Scope of the National Framework",d:"Approved in August 2026 as the national baseline, the framework is binding on a phased timetable.",u:"https://pkcert.gov.pk/uploads/2026/12/PISF-2026-PCP-PUBLISHED-DOCUMENT.pdf"},
+  {n:"CERT Rules 2023",k:M,s:"National, Sectoral and Organisational CERTs",d:"The rules organise Pakistan's response teams in three tiers and set how incidents are handled.",u:"https://pkcert.gov.pk/uploads/2023/10/GAZETTE-CERT-Rules-2023.pdf"}]},
+ NPL:{name:"Nepal",r:"asia-pacific",lv:"g",items:[
+  {n:"National Cyber Security Policy 2023",k:V,s:"National Policy",d:"The policy aims to build a legal and institutional framework and covers critical infrastructure.",u:"https://lawcommission.gov.np/content/13599/nationalcybersecuritypolicy2080/"},
+  {n:"NTA Cyber Security Bylaw 2020",k:M,s:"Telecom Operators",d:"The telecom regulator's bylaw sets minimum security standards for licensed operators.",u:"https://nta.gov.np/page/nta-bylaws"}]},
+ BTN:{name:"Bhutan",r:"asia-pacific",lv:"g",items:[
+  {n:"National Cybersecurity Strategy 2024-2029",k:V,s:"National Strategy, Finance and Power",d:"Bhutan's first national strategy looks closely at threats to the financial and power sectors.",u:"https://btcirt.bt/national-cybersecurity-strategy-of-bhutan/"},
+  {n:"Information, Communications and Media Act 2018",k:M,s:"ICT and Telecom Providers",d:"The act covers telecoms, electronic services, cybersecurity and computer offences.",u:"https://www.bicma.gov.bt/?page_id=31"}]},
+ BGD:{name:"Bangladesh",r:"asia-pacific",lv:"c",items:[
+  {n:"Cyber Security Act 2026",k:M,s:"Critical Information Infrastructure, All Organisations",d:"The act replaces the 2025 ordinance. It creates the National Cyber Security Agency and Council and covers critical information infrastructure.",u:"https://bdlaws.minlaw.gov.bd/act-1710.html"}]},
+ LKA:{name:"Sri Lanka",r:"asia-pacific",lv:"g",items:[
+  {n:"National Cybersecurity Strategy 2025-2029",k:V,s:"National Strategy",d:"The strategy aims to strengthen the legal framework, skills and preparedness.",u:"https://www.cabinetoffice.gov.lk/cab/index.php?option=com_content&view=article&id=16&Itemid=49&lang=en&dID=13299"},
+  {n:"Computer Crime Act 2007",k:M,s:"All Organisations",d:"The act defines computer crimes and the procedure for investigating them.",u:"https://sherloc.unodc.org/cld/document/lka/2007/computer_crimes_act.html"}]},
+ MDV:{name:"Maldives",r:"asia-pacific",lv:"g",items:[
+  {n:"National Cyber Security Strategy 2024-2029",k:V,s:"National Strategy",d:"The National Cyber Security Agency's strategy aims to protect systems and build resilience.",u:"https://hub.ncsa.gov.mv/strategy"},
+  {n:"Law 33/2024 on computer offences",k:M,s:"All Organisations",d:"The law adds a chapter on computer offences to the penal code.",u:"https://gazette.gov.mv/gazette/7159"},
+  {n:"Cyber Security Act (submitted May 2026)",k:X,s:"Critical Information Infrastructure, Cybersecurity Service Providers",d:"The bill before parliament would set policies for securing critical information infrastructure, incident response duties and licences for service providers.",u:"https://hub.ncsa.gov.mv/publications/cyber-security-act"}]},
+ MMR:{name:"Myanmar",r:"asia-pacific",lv:"c",items:[
+  {n:"Cybersecurity Law (Law 1/2025)",k:M,s:"Critical Information Infrastructure, Including Electricity and Energy",d:"In force since 30 July 2025, the law covers critical information infrastructure in sectors such as electricity, energy and transport, and licenses cybersecurity and platform providers. The link is to a legal summary because no official online text was found.",u:"https://www.tilleke.com/insights/myanmar-cybersecurity-law-takes-effect/"}]},
+ THA:{name:"Thailand",r:"asia-pacific",lv:"c",items:[
+  {n:"Cybersecurity Act B.E. 2562 (2019)",k:M,s:"Critical Information Infrastructure Organisations",d:"The act creates the National Cyber Security Committee. Organisations that run critical information infrastructure must assess risk and report incidents.",u:"https://www.ratchakitcha.soc.go.th/DATA/PDF/2562/A/069/T_0022.PDF"},
+  {n:"Cybersecurity Policy and Action Plan 2022-2027",k:V,s:"National Plan",d:"The plan required by the 2019 act sets priorities for keeping important services secure.",u:"https://www.ncsa.or.th/media/uploads/2024/12/09/10-prakas-kmch-reuxng-nyobay-laea-phaen-wa-dwy-kar_uid_6756c33545aab.pdf"}]},
+ LAO:{name:"Laos",r:"asia-pacific",lv:"c",items:[
+  {n:"Law on Cyber Security (No. 87/NA, 2025)",k:M,s:"National CII, Including Energy and Transport",d:"In force since September 2025, the law identifies national critical information infrastructure, including energy, transport and logistics, and sets security and reporting duties.",u:"https://www.mtc.gov.la/index.php?r=site%2Fdetail&id=2114"}]},
+ KHM:{name:"Cambodia",r:"asia-pacific",lv:"g",items:[
+  {n:"Draft Law on Cybersecurity",k:X,s:"Critical Information Infrastructure",d:"The draft would set rules for securing critical information infrastructure. It has not been enacted, though parliament passed a separate cybercrime law in 2026. The link is to a published legal analysis of the draft.",u:"https://www.accessnow.org/wp-content/uploads/2023/10/Legal-Analysis-Cambodia-Cybersecurity-Draft-Law-Final-29-Sept.pdf"}]},
+ VNM:{name:"Vietnam",r:"asia-pacific",lv:"c",items:[
+  {n:"Law on Cybersecurity 2025 (116/2025/QH15)",k:M,s:"Critical Information Systems, Service Providers",d:"In force since 1 July 2026, the law merges the 2018 cybersecurity law and the 2015 network information security law.",u:"https://congbao.chinhphu.vn/van-ban/luat-so-116-2025-qh15-468678.htm"},
+  {n:"Cyber Security Strategy to 2025, vision to 2030",k:V,s:"National Strategy",d:"The strategy protects critical information systems, with priority for eleven key sectors.",u:"https://vanban.chinhphu.vn/?pageid=27160&docid=206362"}]},
+ MYS:{name:"Malaysia",r:"asia-pacific",lv:"c",items:[
+  {n:"Cyber Security Act 2024 (Act 854)",k:M,s:"National Critical Information Infrastructure Entities",d:"In force since August 2024, the act requires entities that run national critical information infrastructure to follow codes of practice, assess risk, pass audits and report incidents.",u:"https://www.nacsa.gov.my/act854.php"},
+  {n:"Cybercrimes Act 2026 (Act 889)",k:P,s:"All Organisations",d:"The act was adopted in December 2026 and replaces the Computer Crimes Act 1997.",u:"https://lom.agc.gov.my/ilims/upload/portal/akta/outputaktap/3865388_BI/Act%20889%20BI.pdf"}]},
+ IDN:{name:"Indonesia",r:"asia-pacific",lv:"c",items:[
+  {n:"Presidential Regulation 82/2022 on vital information infrastructure",k:M,s:"Vital Information Infrastructure in 8 Sectors",d:"The regulation governs electronic systems in strategic sectors whose failure would seriously affect the public, security or the economy.",u:"https://jdih.setneg.go.id/detailperaturan?jns=PERPRES&no=82&thn=2022"},
+  {n:"Presidential Regulation 47/2023 on national cybersecurity strategy",k:M,s:"National Strategy, Crisis Management",d:"The regulation adopts the national strategy and sets rules for managing cyber crises.",u:"https://peraturan.bpk.go.id/Details/255542"}]},
+ PHL:{name:"Philippines",r:"asia-pacific",lv:"g",items:[
+  {n:"National Cybersecurity Plan 2023-2028 (Executive Order 58)",k:V,s:"Government Agencies, Critical Infrastructure",d:"The executive order adopts the plan as the national roadmap and directs government agencies to carry it out.",u:"https://lawphil.net/executive/execord/eo2024/eo_58_2024.html"},
+  {n:"Cybercrime Prevention Act 2012",k:M,s:"All Organisations",d:"The act punishes cyber offences, with higher penalties for attacks on critical infrastructure.",u:"https://docs.congress.hrep.online/legisdocs/ra_15/RA10175.pdf"}]},
+ BRN:{name:"Brunei",r:"asia-pacific",lv:"o",items:[
+  {n:"Code of Practice for Critical Information Infrastructure (2026)",k:M,s:"CII Owners, Including OT",d:"The binding code was issued in September 2026 and sets the requirements that owners of critical information infrastructure must implement.",u:"https://csb.gov.bn/code-practice"},
+  {n:"Cybersecurity Act (Cap. 272)",k:M,s:"CII Owners",d:"The act regulates owners of critical information infrastructure and covers incident response and reporting.",u:"https://csb.gov.bn/cybersecurity-act-chapter-272"}]},
+ TLS:{name:"Timor-Leste",r:"asia-pacific",lv:"g",items:[
+  {n:"Order 11/PM/VIII/2026 creating the cybersecurity commission",k:M,s:"Government, Critical Infrastructure",d:"The order creates an interministerial commission whose predecessor was set up to protect critical infrastructure, in particular the country's submarine cable.",u:"https://www.mj.gov.tl/jornal/public/docs/2026/serie_2/SERIE_II_NO_31_A.pdf"}]},
+ PNG:{name:"Papua New Guinea",r:"asia-pacific",lv:"g",items:[
+  {n:"National Cyber Security Strategy 2024-2030",k:V,s:"National Strategy",d:"The strategy follows the 2021 policy and the creation of the National Cyber Security Centre, and covers critical infrastructure.",u:"https://www.ict.gov.pg/wp-content/uploads/2024/policies/Final%20PNG%20NCSS-%20rev%2004-04-24.pdf"}]},
+ NZL:{name:"New Zealand",r:"asia-pacific",lv:"o",items:[
+  {n:"Voluntary Cyber Security Standards for Control Systems Operators, VCSS-CSO",k:V,s:"Control System Operators",d:"The National Cyber Security Centre and industry wrote this standard to help operators of industrial control systems build resilient defences. It has not been updated since 2019.",u:"https://www.ncsc.govt.nz/protect-your-organisation/industrial-control-systems/"},
+  {n:"Cyber Security Strategy 2026-2030",k:V,s:"National Strategy",d:"The strategy sets four objectives and covers critical infrastructure.",u:"https://www.dpmc.govt.nz/sites/default/files/2026-02/nz-cyber-security-strategy-2026-30.pdf"}]},
+ MNG:{name:"Mongolia",r:"asia-pacific",lv:"c",items:[
+  {n:"Law on Cyber Security (2021)",k:M,s:"Critical Information Infrastructure, Public Bodies",d:"In force since May 2022, the law requires risk assessments and security audits and creates three response centres.",u:"https://legalinfo.mn/mn/detail?lawId=16390365491061"},
+  {n:"National Cyber Security Strategy (2022)",k:V,s:"National Strategy",d:"The strategy's objectives include protecting critical infrastructure.",u:"https://legalinfo.mn/mn/detail?lawId=16532522791411&showType=1"}]},
+ PRK:{name:"North Korea",r:"asia-pacific",lv:"n",items:[]},
+ SLB:{name:"Solomon Islands",r:"asia-pacific",lv:"g",items:[
+  {n:"Digital and Cyber Strategy 2026-2030",k:V,s:"Government",d:"The government-wide digital strategy includes a cyber safety and resilience outcome.",u:"https://solomons.gov.sb/wp-content/uploads/2025/09/SIG-ICTS-Digital_final.pdf"}]},
+ VUT:{name:"Vanuatu",r:"asia-pacific",lv:"g",items:[
+  {n:"Cybercrime Act 2021",k:M,s:"All Organisations",d:"The act criminalises attacks on computer systems and covers critical infrastructure.",u:"https://digital.gov.vu/images/legislation/Cybercrime_Act_n_of_2021.pdf"},
+  {n:"National Cyber Security Strategy 2030",k:V,s:"National Strategy",d:"The strategy's first priority is cyber resilience.",u:"https://cert.gov.vu/images/ressources/Vanuatu_National_CyberSecurity_Strategy2030_Booklet.pdf"}]},
+ FJI:{name:"Fiji",r:"asia-pacific",lv:"g",items:[
+  {n:"National Cybersecurity and Resilience Strategy 2026-2031",k:V,s:"National Strategy",d:"Fiji launched the strategy in March 2026. The link is to the prime minister's launch address.",u:"https://www.fiji.gov.fj/prime-minister-hon-sitiveni-rabukas-address-at-the-launch-of-the-ministry-of-policing-and-communications-strategic-plan-2025-2030-national-cybersecurity-and-resilience-strategy-2026/"},
+  {n:"Cybercrime Act 2021",k:M,s:"All Organisations",d:"The act punishes unauthorised access, interception and damage to data and systems.",u:"https://www.parliament.gov.fj/wp-content/uploads/2021/03/Act-3-Cybercrime-2021.pdf"}]},
+ WSM:{name:"Samoa",r:"asia-pacific",lv:"g",items:[
+  {n:"National Cybersecurity Strategy 2025-2031",k:V,s:"National Strategy",d:"The strategy covers critical infrastructure and calls for a new cybersecurity act.",u:"https://mcit.gov.ws/official-launch-of-the-national-ict-policy-national-cybersecurity-strategy/"}]},
+ TON:{name:"Tonga",r:"asia-pacific",lv:"g",items:[
+  {n:"Computer Crimes Act 2025",k:M,s:"All Organisations",d:"In force since October 2025, the act replaces the 2003 law on computer offences.",u:"https://ago.gov.to/cms/images/LEGISLATION/PRINCIPAL/2025/2025-0030/ComputerCrimesAct2025_1.pdf"}]},
+ KIR:{name:"Kiribati",r:"asia-pacific",lv:"c",items:[
+  {n:"Cybersecurity Act 2026",k:P,s:"Critical Infrastructure, Public Bodies",d:"Passed in April 2026, the act makes the Digital Transformation Office responsible for national cybersecurity and covers critical infrastructure and incident reporting.",u:"https://www.mict.gov.ki/sites/default/files/publications/Kiribati_Cybersecurity_Act_2026.pdf"},
+  {n:"Cybercrime Act 2021",k:M,s:"All Organisations",d:"The act provides for the prevention and investigation of computer offences.",u:"https://www.president.gov.ki/images/Gazettes/gaz2021/Cybercrime_Act_2021.pdf"}]},
+ TUV:{name:"Tuvalu",r:"asia-pacific",lv:"g",items:[
+  {n:"National ICT Policy 2023",k:V,s:"National Policy",d:"The policy guides the country's digital sector. No dedicated cybersecurity law was found.",u:"https://ict.gov.tv/wp-content/uploads/2024/11/Tuvalu-National-ICT-Policy_final-y.pdf"}]},
+ NRU:{name:"Nauru",r:"asia-pacific",lv:"c",items:[
+  {n:"Naoero Cybersecurity Act 2026",k:M,s:"Critical Infrastructure, Public Bodies",d:"The act creates the Naoero Cybersecurity Authority and protects systems, data and critical infrastructure.",u:"https://ronlaw.gov.nr/pdfviewer/docs%252Facts%252F2026%252FNaoero%2520Cybersecurity%2520Act%25202026_serv6.pdf"}]},
+ PLW:{name:"Palau",r:"asia-pacific",lv:"g",items:[
+  {n:"National Security Strategy (2022)",k:V,s:"National Strategy",d:"The strategy sets national security priorities. No cybersecurity law for critical infrastructure was found.",u:"https://pitiviti.org/storage/dm/2022/08/rop-2022-national-security-strategy-20220813191012624.pdf"}]},
+ FSM:{name:"Micronesia",r:"asia-pacific",lv:"g",items:[
+  {n:"Telecommunications Act of 2014",k:M,s:"Telecom Operators",d:"The act carries out the national ICT policy and governs the telecom sector. No cybersecurity law was found.",u:"https://www.cfsm.fm/ifile/18th%20Congress/Public%20Laws/PUBLIC%20LAW%2018-52.pdf"}]},
+ MHL:{name:"Marshall Islands",r:"asia-pacific",lv:"c",items:[
+  {n:"Cybersecurity Act 2025",k:M,s:"Critical Infrastructure, Public Bodies",d:"The act gives the Office of National Security the lead on cybersecurity and covers critical infrastructure and incident reporting.",u:"https://rmiparliament.org/cms/images/LEGISLATION/PRINCIPAL/2025/2025-0027/2025-0027_1.pdf"}]},
+ KAZ:{name:"Kazakhstan",r:"russia-central-asia",lv:"c",items:[
+  {n:"Law 418-V on Cybersecurity, formerly on Informatization",k:M,s:"Owners of Critical ICT Facilities, Government Bodies",d:"The law governs information systems in Kazakhstan and is the legal basis for its security requirements.",u:"https://adilet.zan.kz/eng/docs/Z1500000418"},
+  {n:"Uniform requirements for ICT and information security (Resolution 832, 2016)",k:M,s:"Government Bodies, Critical ICT Facilities",d:"The government resolution sets the technical and organisational security rules that apply under the law.",u:"https://adilet.zan.kz/eng/docs/P1600000832"}]},
+ UZB:{name:"Uzbekistan",r:"russia-central-asia",lv:"c",items:[
+  {n:"Presidential Resolution PQ-167 on critical information infrastructure (2023)",k:M,s:"Critical Information Infrastructure",d:"The resolution approves the cybersecurity regulation and general security requirements for critical information infrastructure. The State Security Service oversees it.",u:"https://lex.uz/docs/6479190"},
+  {n:"Law ZRU-764 on Cybersecurity (2022)",k:M,s:"All Organisations, Critical Information Infrastructure",d:"The law is Uzbekistan's framework act on cybersecurity.",u:"https://lex.uz/docs/5960604"},
+  {n:"Cybersecurity Strategy 2026-2030 (PF-38)",k:V,s:"National Strategy",d:"The strategy's goals include national cyber resilience and the protection of critical information.",u:"https://lex.uz/docs/8079286"}]},
+ TKM:{name:"Turkmenistan",r:"russia-central-asia",lv:"g",items:[
+  {n:"Law 72-V on information and its protection (2014)",k:M,s:"Information Systems, Including State Systems",d:"The law covers the use of information technology and the protection of information.",u:"https://mejlis.gov.tm/single-law/157?lang=tm"},
+  {n:"Criminal Code, Chapter XXXIII on computer crime",k:M,s:"All Organisations",d:"The chapter punishes unlawful access to protected information and systems.",u:"https://mejlis.gov.tm/single-code/27?lang=tm"}]},
+ KGZ:{name:"Kyrgyzstan",r:"russia-central-asia",lv:"c",items:[
+  {n:"Law 121/2024 on Cybersecurity",k:M,s:"Critical Information Infrastructure, Public Bodies",d:"The framework law lets the government set categories and security requirements for critical systems and covers incident reporting.",u:"https://cert.gov.kg/ru/legislation/"}]},
+ TJK:{name:"Tajikistan",r:"russia-central-asia",lv:"g",items:[
+  {n:"Law 71 on the protection of information (2002)",k:M,s:"Information Systems",d:"The law sets the aims of information protection and organises the state information security system.",u:"http://www.portali-huquqi.tj/publicadliya/view_qonunhoview.php?showdetail=&asosi_id=1684&language=ru"},
+  {n:"Information Security Concept (2003)",k:V,s:"National Policy",d:"The presidential decree sets out the official view of information security.",u:"http://www.portali-huquqi.tj/publicadliya/view_qonunhoview.php?showdetail=&asosi_id=2669&language=ru"}]},
+ GEO:{name:"Georgia",r:"russia-central-asia",lv:"c",items:[
+  {n:"Law on Information Security (2012)",k:M,s:"Critical Information System Subjects",d:"The law sorts critical information system owners into three categories, including private entities, and requires them to adopt security policies and report incidents.",u:"https://matsne.gov.ge/en/document/view/1679424"}]},
+ ARM:{name:"Armenia",r:"russia-central-asia",lv:"o",items:[
+  {n:"Law HO-442-N on Cybersecurity (2025)",k:M,s:"Critical Information Infrastructure in 14 Sectors",d:"In force since January 2026, the law covers information systems and critical information infrastructure in 14 vital sectors.",u:"https://arlis.am/en/acts/228265"},
+  {n:"Government Decision 662-N on cybersecurity standards (2026)",k:M,s:"Critical Information Infrastructure, Service Providers, Auditors",d:"The decision names the international standards that critical infrastructure, service providers and audits must meet.",u:"https://www.arlis.am/hy/acts/225047"}]},
+ AZE:{name:"Azerbaijan",r:"russia-central-asia",lv:"c",items:[
+  {n:"Cabinet Decision 229/2023 on critical information infrastructure security",k:M,s:"Critical Information Infrastructure",d:"The rules set how critical information infrastructure is identified and which security requirements apply to it.",u:"https://nk.gov.az/uploads/doc/docs/64b64ffd3a16c.pdf"},
+  {n:"Law 460-IQ on information and its protection (1998, as amended)",k:M,s:"Information Systems, Critical Information Infrastructure",d:"The framework law has included the critical information infrastructure regime since 2022.",u:"https://e-qanun.az/framework/3525"},
+  {n:"Information Security and Cybersecurity Strategy 2023-2027",k:V,s:"National Strategy",d:"The strategy is Azerbaijan's first in this field.",u:"https://e-qanun.az/framework/55045"}]},
+ ISL:{name:"Iceland",r:"europe",lv:"c",items:[
+  {n:"NIS Act 78/2019",k:M,s:"Essential Services: Energy, Transport, Health, Water, Finance",d:"The act transposes the first NIS directive and sets minimum security requirements for critical infrastructure.",u:"https://island.is/stjornartidindi/nr/277e9e54-825d-4da1-a96c-76956cf9296c"},
+  {n:"National Cybersecurity Strategy 2022-2037",k:V,s:"National Strategy",d:"The long-term strategy aims for stronger skills and a safer online environment.",u:"https://www.stjornarradid.is/library/?itemid=e2ee5fc1-9642-11ec-8146-005056bcf582"}]},
+ NOR:{name:"Norway",r:"europe",lv:"o",items:[
+  {n:"Power Supply Preparedness Regulation (kraftberedskapsforskriften)",k:M,s:"Power Grid and Generation Companies",d:"The regulation sets security and emergency preparedness duties for the power sector, including requirements for operational control systems.",u:"https://lovdata.no/dokument/SF/forskrift/2012-12-07-1157"},
+  {n:"Digital Security Act",k:M,s:"Essential Services: Energy, Transport, Health, Water",d:"In force since October 2025, the act brings the first NIS directive into Norwegian law.",u:"https://lovdata.no/dokument/NL/lov/2023-12-20-108"},
+  {n:"National Security Act",k:M,s:"Undertakings Critical to National Functions",d:"The act governs preventive security for undertakings that support fundamental national functions.",u:"https://lovdata.no/dokument/NL/lov/2018-06-01-24"}]},
+ CHE:{name:"Switzerland",r:"europe",lv:"o",items:[
+  {n:"Electricity Supply Ordinance, Article 5a",k:M,s:"Grid Operators, Producers, Storage Operators",d:"Since July 2024, grid operators and certain producers, storage operators and service providers must protect their systems to the level set by the national ICT minimum standard.",u:"https://www.elcom.admin.ch/en/cybersecurity"},
+  {n:"Cybersecurity Ordinance (2025)",k:M,s:"Critical Infrastructure Operators",d:"The ordinance implements the duty of critical infrastructure operators to report cyberattacks, in force since April 2025.",u:"https://www.fedlex.admin.ch/eli/cc/2025/169/de"},
+  {n:"ICT Minimum Standard",k:V,s:"Critical Infrastructure Operators",d:"The Federal Office for National Economic Supply's standard builds on the NIST Cybersecurity Framework, with versions for individual sectors.",u:"https://www.bwl.admin.ch/de/ikt-minimalstandards"}]},
+ LIE:{name:"Liechtenstein",r:"europe",lv:"c",items:[
+  {n:"Cyber Security Act (CSG, 2024)",k:M,s:"Essential and Important Entities",d:"In force since February 2025, the act applies NIS2 as national law.",u:"https://www.gesetze.li/konso/2025111000"}]},
+ ALB:{name:"Albania",r:"europe",lv:"c",items:[
+  {n:"Law 25/2024 on cybersecurity",k:M,s:"Critical and Important Information Infrastructure",d:"The law is partly aligned with NIS2 and replaces the 2017 cybersecurity law.",u:"https://aksk.gov.al/wp-content/uploads/2024/05/ligj-2024-03-21-25-5-1.pdf"},
+  {n:"National Cybersecurity Strategy 2025-2030",k:V,s:"National Strategy",d:"The strategy was adopted with an action plan for 2025 to 2027.",u:"https://aksk.gov.al/en/the-national-cyber-security-strategy-2025-2030-and-action-plan-are-approved/"}]},
+ BIH:{name:"Bosnia and Herzegovina",r:"europe",lv:"g",items:[
+  {n:"Republika Srpska laws on information security (2011) and critical infrastructure security (2019)",k:M,s:"Republika Srpska Entity Only",d:"One of the country's two entities has its own laws on information security and critical infrastructure. No state-level law was found. The link is to an OSCE document that cites both laws.",u:"https://bih.osce.org/sites/default/files/f/documents/1/a/438383.pdf"}]},
+ SRB:{name:"Serbia",r:"europe",lv:"c",items:[
+  {n:"Law on Information Security (2025)",k:M,s:"Operators of ICT Systems of Special Importance",d:"In force since October 2025, the law replaces the 2016 act and aligns Serbia with NIS2.",u:"https://www.parlament.gov.rs/upload/archive/files/lat/pdf/zakoni/14_saziv/1223-25%20-%20Lat..pdf"}]},
+ MNE:{name:"Montenegro",r:"europe",lv:"c",items:[
+  {n:"Law on Information Security (2024)",k:M,s:"Key and Important Entities",d:"In force since December 2024, the law is aligned with NIS2 and replaces the 2010 act.",u:"https://www.gov.me/dokumenta/23936380-482a-4784-bd94-be69413d7334"},
+  {n:"Cyber Security Strategy 2022-2026",k:V,s:"National Strategy",d:"The strategy covers critical infrastructure operators, business and government.",u:"https://www.gov.me/dokumenta/2416dd90-e512-4e51-a050-2556276f31bb"}]},
+ MKD:{name:"North Macedonia",r:"europe",lv:"c",items:[
+  {n:"Law on Security of Network and Information Systems (2025)",k:M,s:"Essential and Important Entities, Public Bodies",d:"In force since July 2025, the law aligns the country with NIS2.",u:"https://mkd-cirt.mk/download/zakon-za-bezbednost-na-mrezi-i-informaciski-sistemi-2025/"}]},
+ MDA:{name:"Moldova",r:"europe",lv:"c",items:[
+  {n:"Law 48/2023 on cybersecurity",k:M,s:"Service Providers in Critical Sectors",d:"In force since January 2025, the law partly transposes NIS2 and sets security and incident reporting duties.",u:"https://monitorul.gov.md/ro/monitor/2708"}]},
+ UKR:{name:"Ukraine",r:"europe",lv:"c",items:[
+  {n:"Law 2163-VIII on the basic principles of cybersecurity (2017)",k:M,s:"Critical Infrastructure, Public Bodies",d:"The law sets the national cybersecurity system and identifies critical infrastructure as a protected category.",u:"https://www.golos.com.ua/article/295722"},
+  {n:"Law 1882-IX on critical infrastructure (2021)",k:M,s:"Critical Infrastructure Operators",d:"The law sets how critical infrastructure is classified and protected, from energy and water to transport.",u:"https://www.golos.com.ua/article/354320"},
+  {n:"Law 4336-IX on cyber protection (2025)",k:M,s:"Critical Infrastructure, State Information Systems",d:"The law moves Ukraine to a risk-based approach aligned with EU and NATO standards.",u:"https://zakon.rada.gov.ua/laws/show/4336-20"}]},
+ BLR:{name:"Belarus",r:"europe",lv:"c",items:[
+  {n:"Presidential Decree 40 on cybersecurity (2023)",k:M,s:"Critical Informatisation Facilities, Public Bodies",d:"The decree creates the national cybersecurity system under the president's Operational and Analytical Centre.",u:"https://pravo.by/document/?guid=12551&p0=P32300040"}]},
+ AND:{name:"Andorra",r:"europe",lv:"c",items:[
+  {n:"Law 22/2022 on network and information systems security",k:M,s:"Essential and Important Entities",d:"The law draws on the EU's NIS directives and sets security and incident reporting duties.",u:"https://www.consellgeneral.ad/fitxers/documents/lleis-2022/llei-22-2022-del-9-de-juny-de-mesures-per-a-la-seguretat-de-les-xarxes-i-dels-sistemes-d2019informacio"}]},
+ MCO:{name:"Monaco",r:"europe",lv:"c",items:[
+  {n:"Law 1.435 on technological crime (2016)",k:M,s:"Operators of Vital Importance, All Organisations",d:"The law covers both cybercrime and the security of information systems, including critical infrastructure and incident reporting.",u:"https://legimonaco.mc/tnc/loi/2016/11-08-1.435/"},
+  {n:"National Digital Security Strategy",k:V,s:"National Strategy",d:"The Monaco Digital Security Agency leads the strategy.",u:"https://amsn.gouv.mc/decouvrir-l-amsn/strategie-nationale"}]},
+ SMR:{name:"San Marino",r:"europe",lv:"g",items:[
+  {n:"Law 114/2016 on computer crimes",k:M,s:"All Organisations",d:"The law adds computer offences to the criminal code.",u:"https://www.consigliograndeegenerale.sm/on-line/home/scheda17150036.html"}]},
+ VAT:{name:"Vatican City",r:"europe",lv:"n",items:[]},
+ XKX:{name:"Kosovo",r:"europe",lv:"c",items:[
+  {n:"Law 08/L-173 on Cyber Security (2023)",k:M,s:"Operators of Essential Services, Digital Service Providers",d:"The law creates the Cyber Security Agency and sets security and reporting duties for operators of essential services.",u:"https://gzk.rks-gov.net/ActDetail.aspx?ActID=70933"}]},
+ AUT:{name:"Austria",r:"europe",lv:"c",items:[
+  {n:"NISG 2026",k:M,s:"Essential and Important Entities: Energy, Transport, Water, Manufacturing and More",d:"In force since 1 October 2026, this is Austria's NIS2 law. Entities in scope must register, manage cyber risk and report significant incidents. It replaces the 2018 act and is supervised by a new Federal Office for Cybersecurity.",u:"https://www.ris.bka.gv.at/eli/bgbl/I/2025/94"},
+  {n:"Critical Entities Resilience Act, RKEG",k:M,s:"Critical Entities",d:"In force since 1 March 2026, this law transposes the Critical Entities Resilience Directive. Critical entities named by the state must assess all hazards, build resilience and report disruptions.",u:"https://www.ris.bka.gv.at/eli/bgbl/I/2025/60"}]},
+ BEL:{name:"Belgium",r:"europe",lv:"c",items:[
+  {n:"NIS2 Act of 26 April 2024",k:M,s:"Essential and Important Entities: Energy, Transport, Water, Manufacturing and More",d:"In force since 18 October 2024, this is Belgium's NIS2 law. Entities in scope must register, manage cyber risk and report significant incidents. The Centre for Cybersecurity Belgium supervises it.",u:"https://www.ejustice.just.fgov.be/eli/loi/2024/04/26/2024202344/justel"},
+  {n:"Critical Entities Resilience Act of 19 December 2025",k:M,s:"Critical Entities",d:"In force since 19 January 2026, this law transposes the Critical Entities Resilience Directive. Critical entities named by the state must assess all hazards, build resilience and report disruptions.",u:"https://www.ejustice.just.fgov.be/eli/loi/2025/12/19/2026000133/justel"}]},
+ BGR:{name:"Bulgaria",r:"europe",lv:"c",items:[
+  {n:"Cybersecurity Act, as amended in 2026",k:M,s:"Essential and Important Entities: Energy, Transport, Water, Manufacturing and More",d:"In force since 17 February 2026, this is Bulgaria's NIS2 law. Entities in scope must register, manage cyber risk and report significant incidents. The amendment updates the 2018 act.",u:"https://crc.bg/files/2026%20%D0%9F%D0%A0%D0%90%D0%92%D0%9D%D0%90/%D0%97%D0%90%D0%9A%D0%9E%D0%9D%20%D0%97%D0%90%20%D0%9A%D0%98%D0%91%D0%95%D0%A0%D0%A1%D0%98%D0%93%D0%A3%D0%A0%D0%9D%D0%9E%D0%A1%D0%A2.pdf"},
+  {n:"Ordinance on minimum network and information security requirements (2019)",k:M,s:"Administrations, Essential Service Operators",d:"The ordinance sets the minimum security measures under the Cybersecurity Act.",u:"https://dv.parliament.bg/DVWeb/showMaterialDV.jsp?idMat=139834"}]},
+ HRV:{name:"Croatia",r:"europe",lv:"c",items:[
+  {n:"Cybersecurity Act (NN 14/2024)",k:M,s:"Essential and Important Entities: Energy, Transport, Water, Manufacturing and More",d:"In force since 15 February 2024, this is Croatia's NIS2 law. Entities in scope must register, manage cyber risk and report significant incidents. A 2024 government regulation details how entities are classified and which measures apply.",u:"https://narodne-novine.nn.hr/clanci/sluzbeni/2024_02_14_254.html"},
+  {n:"Critical Infrastructure Act (NN 89/2025)",k:M,s:"Critical Entities",d:"In force since 21 June 2025, this law transposes the Critical Entities Resilience Directive. Critical entities named by the state must assess all hazards, build resilience and report disruptions.",u:"https://narodne-novine.nn.hr/clanci/sluzbeni/2025_06_89_1232.html"}]},
+ CYP:{name:"Cyprus",r:"europe",lv:"c",items:[
+  {n:"Law 60(I)/2025 on network and information systems security",k:M,s:"Essential and Important Entities: Energy, Transport, Water, Manufacturing and More",d:"In force since 25 April 2025, this is Cyprus's NIS2 law. Entities in scope must register, manage cyber risk and report significant incidents. It amends the 2020 law, and the Digital Security Authority supervises it.",u:"https://www.cylaw.org/nomoi/arith/2025_1_060.pdf"},
+  {n:"Critical Entities Regulations 2025",k:M,s:"Critical Entities",d:"In force since 11 July 2025, this law transposes the Critical Entities Resilience Directive. Critical entities named by the state must assess all hazards, build resilience and report disruptions.",u:"https://www.cylaw.org/KDP/data/2025_1_204.pdf"}]},
+ CZE:{name:"Czechia",r:"europe",lv:"o",items:[
+  {n:"Cybersecurity Act (264/2025)",k:M,s:"Essential and Important Entities: Energy, Transport, Water, Manufacturing and More",d:"In force since 1 November 2025, this is Czechia's NIS2 law. Entities in scope must register, manage cyber risk and report significant incidents. The national agency, NÚKIB, supervises it.",u:"https://e-sbirka.gov.cz/sb/2025/264"},
+  {n:"Decree 409/2025 on security measures, higher regime",k:M,s:"Regulated Service Providers, Including OT",d:"The NÚKIB decree lists the security measures for providers in the stricter regime, and its scope includes OT.",u:"https://e-sbirka.gov.cz/sb/2025/409"},
+  {n:"Critical Infrastructure Act (266/2025)",k:M,s:"Critical Entities",d:"In force since 19 August 2025, this law transposes the Critical Entities Resilience Directive. Critical entities named by the state must assess all hazards, build resilience and report disruptions.",u:"https://e-sbirka.gov.cz/sb/2025/266"}]},
+ DNK:{name:"Denmark",r:"europe",lv:"o",items:[
+  {n:"Energy Sector Preparedness Act (258/2025)",k:M,s:"Electricity, Gas, Heat and Other Energy Companies",d:"The act sets one framework for resilience and emergency preparedness in the energy sector, including cybersecurity and incident reporting.",u:"https://www.retsinformation.dk/eli/lta/2025/258"},
+  {n:"NIS2 Act (434/2025)",k:M,s:"Essential and Important Entities: Energy, Transport, Water, Manufacturing and More",d:"In force since 1 July 2025, this is Denmark's NIS2 law. Entities in scope must register, manage cyber risk and report significant incidents. Energy companies fall under the separate energy act.",u:"https://www.retsinformation.dk/eli/lta/2025/434"},
+  {n:"Critical Entities Resilience Act (433/2025)",k:M,s:"Critical Entities",d:"In force since 1 July 2025, this law transposes the Critical Entities Resilience Directive. Critical entities named by the state must assess all hazards, build resilience and report disruptions.",u:"https://www.retsinformation.dk/eli/lta/2025/433"}]},
+ EST:{name:"Estonia",r:"europe",lv:"c",items:[
+  {n:"Cybersecurity Act, as amended in 2025",k:M,s:"Essential and Important Entities: Energy, Transport, Water, Manufacturing and More",d:"In force since 1 January 2026, this is Estonia's NIS2 law. Entities in scope must register, manage cyber risk and report significant incidents. The Information System Authority, RIA, is the national cybersecurity agency.",u:"https://www.riigiteataja.ee/akt/130122025004"},
+  {n:"Crisis Situations and National Defence Act",k:M,s:"Providers of Vital Services",d:"In force since October 2026, the act brings crisis preparation and response into one text, including critical infrastructure.",u:"https://www.riigiteataja.ee/akt/130062026001"}]},
+ FIN:{name:"Finland",r:"europe",lv:"c",items:[
+  {n:"Cybersecurity Act (124/2025)",k:M,s:"Essential and Important Entities: Energy, Transport, Water, Manufacturing and More",d:"In force since 8 April 2025, this is Finland's NIS2 law. Entities in scope must register, manage cyber risk and report significant incidents. Entities must keep a documented risk management model.",u:"https://www.finlex.fi/fi/lainsaadanto/2025/124"},
+  {n:"Act on critical infrastructure (310/2025)",k:M,s:"Critical Entities",d:"In force since 1 July 2025, this law transposes the Critical Entities Resilience Directive. Critical entities named by the state must assess all hazards, build resilience and report disruptions.",u:"https://www.finlex.fi/fi/lainsaadanto/2025/310"}]},
+ GRC:{name:"Greece",r:"europe",lv:"c",items:[
+  {n:"Law 5160/2024",k:M,s:"Essential and Important Entities: Energy, Transport, Water, Manufacturing and More",d:"In force since 27 November 2024, this is Greece's NIS2 law. Entities in scope must register, manage cyber risk and report significant incidents. The National Cybersecurity Authority supervises it.",u:"https://cyber.gov.gr/wp-content/uploads/2024/12/ENOTHTA_5_%CE%9D%CE%9F%CE%9C%CE%9F%CE%98%CE%95%CE%A3%CE%99%CE%91_fek_a_195_2024-5160-2024.pdf"},
+  {n:"Law 5236/2025 on critical entities",k:M,s:"Critical Entities",d:"In force since 10 October 2025, this law transposes the Critical Entities Resilience Directive. Critical entities named by the state must assess all hazards, build resilience and report disruptions.",u:"https://ia37rg02wpsa01.blob.core.windows.net/fek/01/2025/20250100175.pdf"}]},
+ HUN:{name:"Hungary",r:"europe",lv:"c",items:[
+  {n:"Act LXIX of 2024 on cybersecurity",k:M,s:"Essential and Important Entities: Energy, Transport, Water, Manufacturing and More",d:"In force since 1 January 2025, this is Hungary's NIS2 law. Entities in scope must register, manage cyber risk and report significant incidents. It replaces the 2013 act on state and local government security.",u:"https://njt.jog.gov.hu/jogszabaly/2024-69-00-00"},
+  {n:"Act LXXXIV of 2024 on critical entities",k:M,s:"Critical Entities",d:"In force since 30 December 2024, this law transposes the Critical Entities Resilience Directive. Critical entities named by the state must assess all hazards, build resilience and report disruptions.",u:"https://njt.jog.gov.hu/jogszabaly/2024-84-00-00"}]},
+ IRL:{name:"Ireland",r:"europe",lv:"c",items:[
+  {n:"NIS Regulations (S.I. 360/2018)",k:M,s:"Operators of Essential Services",d:"These regulations transpose the first NIS directive. They stay in force until Ireland adopts its NIS2 law.",u:"https://www.irishstatutebook.ie/eli/2018/si/360/made/en/print"},
+  {n:"National Cyber Security Bill",k:X,s:"Essential and Important Entities",d:"The bill would transpose NIS2. It had not been enacted by December 2026. The link is to the National Cyber Security Centre's draft guidance on the measures it will require.",u:"https://www.ncsc.gov.ie/pdfs/NIS2_Draft_Risk_Management_Measures_Guidance.pdf"},
+  {n:"Critical Entities Regulations (S.I. 559/2024)",k:M,s:"Critical Entities",d:"In force since 17 October 2024, this law transposes the Critical Entities Resilience Directive. Critical entities named by the state must assess all hazards, build resilience and report disruptions.",u:"https://www.irishstatutebook.ie/eli/2024/si/559/made/en/print"}]},
+ ITA:{name:"Italy",r:"europe",lv:"c",items:[
+  {n:"Legislative Decree 138/2024",k:M,s:"Essential and Important Entities: Energy, Transport, Water, Manufacturing and More",d:"In force since 16 October 2024, this is Italy's NIS2 law. Entities in scope must register, manage cyber risk and report significant incidents. The National Cybersecurity Agency, ACN, supervises it and issues detailed measures.",u:"https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2024-09-04;138"},
+  {n:"Legislative Decree 134/2024",k:M,s:"Critical Entities",d:"In force since 18 October 2024, this law transposes the Critical Entities Resilience Directive. Critical entities named by the state must assess all hazards, build resilience and report disruptions.",u:"https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2024-09-04;134"}]},
+ LVA:{name:"Latvia",r:"europe",lv:"c",items:[
+  {n:"National Cybersecurity Law",k:M,s:"Essential and Important Entities: Energy, Transport, Water, Manufacturing and More",d:"In force since 1 September 2024, this is Latvia's NIS2 law. Entities in scope must register, manage cyber risk and report significant incidents. It replaces the earlier law on information technology security.",u:"https://likumi.lv/ta/id/353390-nacionalas-kiberdrosibas-likums"},
+  {n:"Cabinet Regulation 397/2025 on minimum cybersecurity requirements",k:M,s:"Essential and Important Entities, Critical ICT Infrastructure",d:"The regulation lists the minimum security measures under the National Cybersecurity Law.",u:"https://likumi.lv/ta/id/361481-minimalas-kiberdrosibas-prasibas"},
+  {n:"National Security Law, as amended in 2025",k:M,s:"Critical Entities",d:"In force since 28 June 2025, this law transposes the Critical Entities Resilience Directive. Critical entities named by the state must assess all hazards, build resilience and report disruptions.",u:"https://likumi.lv/ta/id/361476-grozijumi-nacionalas-drosibas-likuma"}]},
+ LTU:{name:"Lithuania",r:"europe",lv:"c",items:[
+  {n:"Law on Cyber Security, as amended in 2024",k:M,s:"Essential and Important Entities: Energy, Transport, Water, Manufacturing and More",d:"In force since 18 October 2024, this is Lithuania's NIS2 law. Entities in scope must register, manage cyber risk and report significant incidents. The National Cyber Security Centre supervises it.",u:"https://e-seimas.lrs.lt/portal/legalAct/lt/TAD/f6958c2085dd11e495dc9901227533ee/asr"},
+  {n:"Law on Crisis Management, as amended in 2024",k:M,s:"Critical Entities",d:"In force since 15 November 2024, this law transposes the Critical Entities Resilience Directive. Critical entities named by the state must assess all hazards, build resilience and report disruptions.",u:"https://e-seimas.lrs.lt/portal/legalAct/lt/TAD/TAIS.69957/asr"}]},
+ LUX:{name:"Luxembourg",r:"europe",lv:"c",items:[
+  {n:"NIS2 Act of 5 May 2026",k:M,s:"Essential and Important Entities: Energy, Transport, Water, Manufacturing and More",d:"In force since 10 May 2026, this is Luxembourg's NIS2 law. Entities in scope must register, manage cyber risk and report significant incidents. A regulation from the national regulator, ILR, details the security measures.",u:"https://legilux.public.lu/eli/etat/leg/loi/2026/05/05/a225/jo"},
+  {n:"Critical Entities Act of 5 May 2026",k:M,s:"Critical Entities",d:"In force since 10 May 2026, this law transposes the Critical Entities Resilience Directive. Critical entities named by the state must assess all hazards, build resilience and report disruptions.",u:"https://legilux.public.lu/eli/etat/leg/loi/2026/05/05/a226/jo"}]},
+ MLT:{name:"Malta",r:"europe",lv:"c",items:[
+  {n:"NIS2 Order (S.L. 460.41)",k:M,s:"Essential and Important Entities: Energy, Transport, Water, Manufacturing and More",d:"In force since 23 January 2026, this is Malta's NIS2 law. Entities in scope must register, manage cyber risk and report significant incidents.",u:"https://legislation.mt/eli/sl/460.41/eng"},
+  {n:"Critical Entities Order (S.L. 460.43)",k:M,s:"Critical Entities",d:"In force since 23 January 2026, this law transposes the Critical Entities Resilience Directive. Critical entities named by the state must assess all hazards, build resilience and report disruptions.",u:"https://legislation.mt/eli/sl/460.43/eng"}]},
+ NLD:{name:"Netherlands",r:"europe",lv:"c",items:[
+  {n:"Cybersecurity Act (Cyberbeveiligingswet)",k:M,s:"Essential and Important Entities: Energy, Transport, Water, Manufacturing and More",d:"In force since 15 August 2026, this is the Netherlands' NIS2 law. Entities in scope must register, manage cyber risk and report significant incidents. It replaces the 2018 network and information systems act.",u:"https://zoek.officielebekendmakingen.nl/stb-2026-187.html"},
+  {n:"Critical Entities Resilience Act (Wwke)",k:M,s:"Critical Entities",d:"In force since 15 August 2026, this law transposes the Critical Entities Resilience Directive. Critical entities named by the state must assess all hazards, build resilience and report disruptions.",u:"https://zoek.officielebekendmakingen.nl/stb-2026-188.html"}]},
+ POL:{name:"Poland",r:"europe",lv:"c",items:[
+  {n:"National Cybersecurity System Act, as amended in 2026",k:M,s:"Essential and Important Entities: Energy, Transport, Water, Manufacturing and More",d:"In force since 3 April 2026, this is Poland's NIS2 law. Entities in scope must register, manage cyber risk and report significant incidents. The amendment updates the 2018 act.",u:"https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU20260000252"},
+  {n:"Crisis Management Act, as amended in 2026",k:M,s:"Critical Entities",d:"In force since 4 July 2026, this law transposes the Critical Entities Resilience Directive. Critical entities named by the state must assess all hazards, build resilience and report disruptions.",u:"https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU20260000815"}]},
+ PRT:{name:"Portugal",r:"europe",lv:"c",items:[
+  {n:"Decree-Law 125/2025 on the legal framework for cybersecurity",k:M,s:"Essential and Important Entities: Energy, Transport, Water, Manufacturing and More",d:"In force since 3 April 2026, this is Portugal's NIS2 law. Entities in scope must register, manage cyber risk and report significant incidents. The National Cybersecurity Centre supervises it.",u:"https://files.diariodarepublica.pt/1s/2025/12/23400/0000400068.pdf"},
+  {n:"Decree-Law 22/2025 on critical entities",k:M,s:"Critical Entities",d:"In force since 24 March 2025, this law transposes the Critical Entities Resilience Directive. Critical entities named by the state must assess all hazards, build resilience and report disruptions.",u:"https://diariodarepublica.pt/dr/detalhe/decreto-lei/22-2025-911488699"}]},
+ ROU:{name:"Romania",r:"europe",lv:"c",items:[
+  {n:"Emergency Ordinance 155/2024",k:M,s:"Essential and Important Entities: Energy, Transport, Water, Manufacturing and More",d:"In force since 31 December 2024, this is Romania's NIS2 law. Entities in scope must register, manage cyber risk and report significant incidents. The National Cyber Security Directorate, DNSC, supervises it.",u:"https://legislatie.just.ro/Public/DetaliiDocument/293121"},
+  {n:"Law 294/2024 on critical entities",k:M,s:"Critical Entities",d:"In force since 2 December 2024, this law transposes the Critical Entities Resilience Directive. Critical entities named by the state must assess all hazards, build resilience and report disruptions.",u:"https://legislatie.just.ro/Public/DetaliiDocument/291491"}]},
+ SVK:{name:"Slovakia",r:"europe",lv:"o",items:[
+  {n:"Cybersecurity Act (69/2018), as amended",k:M,s:"Essential and Important Entities: Energy, Transport, Water, Manufacturing and More",d:"In force since 1 January 2025, this is Slovakia's NIS2 law. Entities in scope must register, manage cyber risk and report significant incidents. The National Security Authority, NBÚ, supervises it.",u:"https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/2018/69/"},
+  {n:"Decree 227/2025 on security measures",k:M,s:"Networks, Information Systems and OT",d:"The NBÚ decree sets out the content of security measures for networks, information systems and operational technology.",u:"https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/2025/227/"},
+  {n:"Critical Infrastructure Act (367/2024)",k:M,s:"Critical Entities",d:"In force since 1 January 2025, this law transposes the Critical Entities Resilience Directive. Critical entities named by the state must assess all hazards, build resilience and report disruptions.",u:"https://static.slov-lex.sk/static/SK/ZZ/2024/367/vyhlasene_znenie.html"}]},
+ SVN:{name:"Slovenia",r:"europe",lv:"c",items:[
+  {n:"Information Security Act (ZInfV-1)",k:M,s:"Essential and Important Entities: Energy, Transport, Water, Manufacturing and More",d:"In force since 19 June 2025, this is Slovenia's NIS2 law. Entities in scope must register, manage cyber risk and report significant incidents. It replaces the 2018 act.",u:"https://www.uradni-list.si/glasilo-uradni-list-rs/vsebina/2025-01-1571/zakon-o-informacijski-varnosti-zinfv-1"},
+  {n:"Critical Infrastructure Act (ZKI-1)",k:M,s:"Critical Entities",d:"In force since 18 December 2024, this law transposes the Critical Entities Resilience Directive. Critical entities named by the state must assess all hazards, build resilience and report disruptions.",u:"https://www.uradni-list.si/1/objava.jsp?sop=2024-01-3199"}]},
+ ESP:{name:"Spain",r:"europe",lv:"c",items:[
+  {n:"Law 8/2011 on critical infrastructure protection",k:M,s:"Critical Infrastructure Operators",d:"The law sets how critical infrastructure is identified and requires operators to maintain security plans.",u:"https://www.boe.es/eli/es/l/2011/04/28/8/con"},
+  {n:"Royal Decree-Law 12/2018 on network and information security",k:M,s:"Operators of Essential Services",d:"The decree-law transposes the first NIS directive. Royal Decree 43/2021 details its requirements.",u:"https://www.boe.es/eli/es/rdl/2018/09/07/12"},
+  {n:"Draft Law on Cybersecurity Coordination and Governance",k:X,s:"Essential and Important Entities",d:"The draft would transpose NIS2. It had not been enacted by December 2026. The link is to an EU-wide status table because no official bill page was verified.",u:"https://www.cybersecuritydatabase.org/en/reports/nis2/"}]},
+ SWE:{name:"Sweden",r:"europe",lv:"c",items:[
+  {n:"Cybersecurity Act (2025:1506)",k:M,s:"Essential and Important Entities: Energy, Transport, Water, Manufacturing and More",d:"In force since 15 January 2026, this is Sweden's NIS2 law. Entities in scope must register, manage cyber risk and report significant incidents. An ordinance, 2025:1507, names the supervisory authorities.",u:"https://svenskforfattningssamling.se/sites/default/files/sfs/2025-12/SFS2025-1506.pdf"},
+  {n:"National Strategy for Cybersecurity 2025-2029",k:V,s:"National Strategy",d:"The strategy replaces the 2017 version and rests on three pillars.",u:"https://www.regeringen.se/rattsliga-dokument/skrivelse/2025/03/skr.-202425121"}]},
+ USA:{name:"United States",r:"north-america",lv:"o",items:[
+  {n:"TSA Security Directive Pipeline-2021-02 series",k:M,s:"Hazardous Liquid and Natural Gas Pipelines",d:"The Transportation Security Administration's pipeline directives apply to hazardous liquid and natural gas pipelines. Operators must separate OT from IT networks, control access, monitor continuously, and follow a cybersecurity implementation plan that is assessed every year.",u:"https://www.tsa.gov/sd-and-ea"},
+  {n:"TSA Security Directives 1580/82-2022-01",k:M,s:"Freight and Passenger Rail",d:"These directives apply the performance-based approach of the pipeline directive to freight and passenger rail operators.",u:"https://www.tsa.gov/sd-and-ea"},
+  {n:"TSA surface cyber risk management rule",k:X,s:"Pipelines and Rail",d:"Proposed in November 2024, this rule would turn the pipeline and rail directives into permanent regulation.",u:"https://www.govinfo.gov/content/pkg/FR-2024-11-07/html/2024-24704.htm"},
+  {n:"USCG maritime cybersecurity rule (33 CFR Part 101)",k:P,s:"US-Flagged Vessels, Port Facilities, Offshore",d:"The Coast Guard's rule applies to US-flagged vessels, port facilities and offshore operations. It took effect in July 2025 and sets phased deadlines for cyber plans, training and incident reporting.",u:"https://www.ecfr.gov/current/title-33/chapter-I/subchapter-H/part-101/subpart-F"},
+  {n:"CIRCIA incident reporting rule",k:X,s:"Critical Infrastructure Entities",d:"The CIRCIA rule would require critical infrastructure entities to report cyber incidents within 72 hours and ransom payments within 24 hours. The final rule went to the Office of Management and Budget for review in October 2026 and had not been published by late December.",u:"https://www.federalregister.gov/documents/2024/04/04/2024-06526/cyber-incident-reporting-for-critical-infrastructure-act-circia-reporting-requirements"},
+  {n:"NRC 10 CFR 73.54",k:M,s:"Nuclear Power Plants",d:"This Nuclear Regulatory Commission rule requires nuclear power plants to run cyber security programmes that protect the digital assets used for safety, security and emergency preparedness.",u:"https://www.ecfr.gov/current/title-10/chapter-I/part-73/subpart-F/section-73.54"},
+  {n:"AWIA 2018 §2013",k:M,s:"Community Water Systems Serving over 3,300 People",d:"Section 2013 of America's Water Infrastructure Act requires community water systems serving more than 3,300 people to complete risk and resilience assessments and emergency response plans. Both must cover cyber and monitoring systems.",u:"https://www.epa.gov/waterresilience/awia-section-2013"},
+  {n:"CMMC 2.0",k:P,s:"Defense Industrial Base",d:"The Cybersecurity Maturity Model Certification applies to Department of Defense contractors, including those whose OT handles controlled unclassified information. Self-assessments have been required in contracts since November 2025. The department suspended Phase 2, which adds third-party certification, in July 2026.",u:"https://dodcio.defense.gov/CMMC/"},
+  {n:"CISA Cross-Sector Cybersecurity Performance Goals",k:V,s:"All Critical Infrastructure",d:"CISA's performance goals set baseline security practices for all critical infrastructure, including goals specific to OT. Each goal maps to the NIST Cybersecurity Framework.",u:"https://www.cisa.gov/cybersecurity-performance-goals-2-0-cpg-2-0"}]},
+ CAN:{name:"Canada",r:"north-america",lv:"o",items:[
+  {n:"NERC CIP via provincial regulators",k:M,s:"Bulk Power",d:"Each province adopts and enforces NERC CIP for its bulk power system.",u:"https://www.nerc.com/standards/reliability-standards/cip"},
+  {n:"CSA N290.7",k:M,s:"Nuclear Facilities",d:"This standard sets cyber security requirements for nuclear power plants and small reactors. The Canadian Nuclear Safety Commission makes it a condition of the operating licence.",u:"https://store.csastandards.org/store/product/CSA%20N290.7%3A21/"},
+  {n:"Critical Cyber Systems Protection Act (S.C. 2026, c. 9)",k:P,s:"Federally Regulated Telecom, Energy, Transport and Finance",d:"Enacted through Bill C-8 in June 2026, the act will require designated federally regulated telecom, energy, transport and finance operators to run cyber security programmes and report incidents. Its duties start only when the government sets a date by order, which had not happened by autumn 2026.",u:"https://laws-lois.justice.gc.ca/eng/AnnualStatutes/2026_9/FullText.html"}]},
+ BRA:{name:"Brazil",r:"latin-america",lv:"o",items:[
+  {n:"ANEEL Normative Resolution 964/2021",k:M,s:"Electricity Sector Agents",d:"Brazil's electricity regulator requires every agent in the electricity sector to adopt a cybersecurity policy, handle incidents and share information.",u:"https://www2.aneel.gov.br/cedoc/ren2021964.html"},
+  {n:"ONS Operating Routine RO-CB.BR.01",k:M,s:"Agents Connected to the National Grid Operations Network",d:"The national grid operator sets minimum cyber controls for agents connected to its operations network. The controls include network segmentation, access control and patching.",u:"https://www.ons.org.br/paginas/sobre-o-ons/procedimentos-de-rede/vigentes"},
+  {n:"National Cybersecurity Strategy (Decree 12.573/2025)",k:V,s:"National Strategy, Essential Services, Critical Infrastructure",d:"The strategy replaced the 2020 version. One of its four axes is the security and resilience of essential services and critical infrastructure.",u:"https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2025/Decreto/D12573.htm"}]},
+ CHL:{name:"Chile",r:"latin-america",lv:"c",items:[
+  {n:"Framework Law on Cybersecurity (Ley 21.663, 2024)",k:M,s:"Essential Services and Operators of Vital Importance",d:"Chile's framework law covers essential services and operators of vital importance. It creates a national cybersecurity agency, ANCI, and sets security duties and incident reporting requirements.",u:"https://www.bcn.cl/leychile/navegar?idNorma=1202434"},
+  {n:"Decree 295 on incident reporting",k:M,s:"Essential Services and Operators of Vital Importance",d:"In force since March 2025, the decree sets how operators report significant incidents to the national response team.",u:"https://www.bcn.cl/leychile/navegar?idNorma=1211466"}]},
+ DEU:{name:"Germany",r:"europe",lv:"o",items:[
+  {n:"BSI Act (BSIG 2025, implementing NIS2)",k:M,s:"KRITIS Operators and NIS2 Entities",d:"The BSI Act was rewritten to implement NIS2 and has been in force since 6 December 2025. It applies to critical infrastructure (KRITIS) operators and NIS2 entities. KRITIS operators must run attack detection systems and prove compliance every three years.",u:"https://www.gesetze-im-internet.de/bsig_2025/"},
+  {n:"BNetzA IT Security Catalogue",k:M,s:"Energy Network and Plant Operators",d:"The Federal Network Agency's catalogue requires energy network and plant operators to run an information security management system certified to ISO 27001, with additions specific to the energy sector.",u:"https://www.bundesnetzagentur.de/DE/Fachthemen/ElektrizitaetundGas/Versorgungssicherheit/IT_Sicherheit/Netzbetreiber/start.html"},
+  {n:"KRITIS Umbrella Act",k:M,s:"Critical Facilities",d:"In force since March 2026, the act transposes the Critical Entities Resilience Directive and sets physical and organisational resilience duties for critical facilities.",u:"https://www.recht.bund.de/eli/bund/bgbl-1/2026/66"},
+  {n:"BSI ICS Security Compendium (2024)",k:V,s:"Industrial Control Systems",d:"The federal cybersecurity office explains the basics of industrial control systems, common weaknesses and attacks, and suitable protections.",u:"https://www.bsi.bund.de/EN/Themen/Unternehmen-und-Organisationen/Informationen-und-Empfehlungen/Empfehlungen-nach-Angriffszielen/Industrielle-Steuerungs-und-Automatisierungssysteme/Download/download.html"}]},
+ FRA:{name:"France",r:"europe",lv:"o",items:[
+  {n:"Military Programming Law (LPM) rules for OIV",k:M,s:"Operators of Vital Importance",d:"Under the Military Programming Law, ANSSI, France's national cybersecurity agency, sets security rules for the vital information systems of operators of vital importance (OIV). The rules include industrial systems.",u:"https://cyber.gouv.fr/reglementation/cybersecurite-systemes-dinformation/directives-nis-nis2-et-dispositif-saiv/dispositif-saiv/"},
+  {n:"Résilience Law (NIS2 and critical entities)",k:X,s:"Essential and Important Entities, Critical Entities",d:"Parliament gave final approval on 15 December 2026 to the law that transposes NIS2 and the Critical Entities Resilience Directive. It still awaits promulgation and implementing decrees.",u:"https://www.senat.fr/dossier-legislatif/pjl24-033.html"},
+  {n:"ANSSI ICS classification method",k:V,s:"Industrial Control Systems",d:"ANSSI's method sorts industrial control systems into classes 1 to 3, and each higher class requires stronger measures.",u:"https://messervices.cyber.gouv.fr/guides/la-cybersecurite-des-systemes-industriels"}]},
+ GBR:{name:"United Kingdom",r:"europe",lv:"o",items:[
+  {n:"NIS Regulations 2018",k:M,s:"Operators of Essential Services: Energy, Transport, Water, Health",d:"The NIS Regulations cover operators of essential services in energy, transport, water and health. Sector regulators assess these operators, usually against the NCSC's Cyber Assessment Framework.",u:"https://www.legislation.gov.uk/uksi/2018/506"},
+  {n:"NCSC Cyber Assessment Framework (CAF)",k:V,s:"Essential Services",d:"The National Cyber Security Centre's framework states the security outcomes that essential services should reach. Regulators use it to assess the resilience of their OT and IT.",u:"https://www.ncsc.gov.uk/collection/cyber-assessment-framework"},
+  {n:"Cyber Security and Resilience Bill",k:X,s:"Essential Services, Managed Service Providers, Data Centres",d:"The bill passed both houses of Parliament on 14 December 2026 and awaits Royal Assent. It widens the NIS Regulations to managed service providers and data centres, strengthens incident reporting, and gives regulators more powers. Duties will start through later regulations.",u:"https://bills.parliament.uk/bills/4035"},
+  {n:"NCSC Secure Connectivity Principles for OT (2026)",k:V,s:"OT Asset Owners",d:"The National Cyber Security Centre and allied agencies explain how to design, secure and manage connections to and within OT environments.",u:"https://www.ncsc.gov.uk/collection/operational-technology/secure-connectivity"}]},
+ RUS:{name:"Russia",r:"russia-central-asia",lv:"o",items:[
+  {n:"Federal Law 187-FZ on CII security (2017)",k:M,s:"Critical Information Infrastructure Subjects",d:"This law requires owners of critical information infrastructure (CII) to categorise their significant systems and connect them to GosSOPKA, the state incident detection system.",u:"http://www.kremlin.ru/acts/bank/42128"},
+  {n:"FSTEC Order No. 239",k:M,s:"Significant CII Objects",d:"Order No. 239 sets security requirements for significant CII systems, including industrial control systems.",u:"http://publication.pravo.gov.ru/document/0001201803270041"},
+  {n:"FSTEC Order No. 31",k:M,s:"Automated Process Control Systems",d:"Order No. 31 sets protection requirements for automated process control systems at critical facilities.",u:"https://rg.ru/documents/2014/08/06/fstek-dok.html"}]},
+ SAU:{name:"Saudi Arabia",r:"middle-east",lv:"o",items:[
+  {n:"NCA Operational Technology Cybersecurity Controls (OTCC-1:2022)",k:M,s:"National Organisations Operating OT/ICS",d:"The National Cybersecurity Authority's OT controls apply to national organisations that run OT or industrial control systems. They build on the Essential Cybersecurity Controls and scale with how critical each facility is.",u:"https://nca.gov.sa/en/regulatory-documents/controls-list/otcc/"},
+  {n:"NCA Essential Cybersecurity Controls (ECC-2:2024)",k:M,s:"Government and Critical National Infrastructure",d:"The Essential Cybersecurity Controls set the baseline for government and critical national infrastructure. The OT controls extend this baseline.",u:"https://nca.gov.sa/en/regulatory-documents/controls-list/ecc/"},
+  {n:"NCA Critical Systems Cybersecurity Controls (CSCC-1:2019)",k:M,s:"Critical Systems",d:"These controls add requirements for systems that the authority designates as critical.",u:"https://nca.gov.sa/en/regulatory-documents/controls-list/"}]},
+ ARE:{name:"United Arab Emirates",r:"middle-east",lv:"o",items:[
+  {n:"UAE Information Assurance Regulation",k:M,s:"Government and Critical Sector Entities",d:"The UAE's national control set applies to government and critical sector entities. It assigns controls by risk tier and serves as the baseline for critical infrastructure.",u:"https://cyberdatabase.unidir.org/en/entity/i08g5pap3a"},
+  {n:"Critical Information Infrastructure Protection Policy (2025)",k:M,s:"CII Entities, Including Energy, Water, Telecom and Finance",d:"The Cyber Security Council's policy sets governance and protection rules for the IT, operational and connected systems that essential services depend on.",u:"https://uaelegislation.gov.ae/en/policy/details/critical-information-infrastructure-protection-policy"},
+  {n:"DESC Industrial Control Systems Security Standard",k:M,s:"Dubai Entities Operating ICS",d:"The Dubai Electronic Security Centre publishes a security standard for industrial control systems in the emirate. The full text is available on request.",u:"https://www.desc.gov.ae/regulations/standards-policies/"}]},
+ QAT:{name:"Qatar",r:"middle-east",lv:"o",items:[
+  {n:"National Information Assurance Standard (NIAS)",k:M,s:"Government and Critical Sectors",d:"Qatar's National Cyber Security Agency sets this baseline for government and critical sectors, and it assesses critical sectors for compliance.",u:"https://www.ncsa.gov.qa/en/pages/governance-assurance-cyber-strategies-policies"},
+  {n:"National ICS Security Standard v3.0 (2014)",k:V,s:"Critical Infrastructure Operating ICS",d:"Qatar's standard sets minimum controls for critical organisations that depend on industrial control systems. The link is to an archived copy because no current official copy was found.",u:"https://icscsi.org/library/Documents/Standards/QCERT%20-%20National%20ICS%20Security%20Standard%20v.3%20-%20March%202014.pdf"}]},
+ ISR:{name:"Israel",r:"middle-east",lv:"c",items:[
+  {n:"Regulation of Security in Public Bodies Law",k:M,s:"Designated Critical Infrastructure",d:"This law lets the state issue binding security directives to designated critical infrastructure, including its control systems.",u:"https://fs.knesset.gov.il/14/law/14_lsr_211559.pdf"},
+  {n:"INCD Cyber Defense Methodology",k:V,s:"All Organisations; Required by Some Sector Regulators",d:"The Israel National Cyber Directorate's methodology is a control framework scaled to risk. Any organisation can use it, and some sector regulators require it.",u:"https://www.gov.il/BlobFolder/generalpage/cyber_security_methodology_2/en/ICDM%20V2.pdf"}]},
+ TUR:{name:"Türkiye",r:"middle-east",lv:"o",items:[
+  {n:"Cyber Security Law (Law 7545, 2025)",k:M,s:"Critical Infrastructure, Public Bodies, Service Providers",d:"In force since March 2025, the law gives the Cyber Security Presidency its regulatory, inspection and incident response powers.",u:"https://www.resmigazete.gov.tr/eskiler/2025/03/20250319-1.htm"},
+  {n:"Information and Communication Security Guide (2020)",k:M,s:"Public Bodies and Critical Infrastructure Operators",d:"This presidential guide applies to public bodies and critical infrastructure operators. It sets controls in tiers and requires compliance audits. The link is to Circular 2019/12, which made the guide mandatory.",u:"https://www.resmigazete.gov.tr/eskiler/2019/07/20190706-10.pdf"},
+  {n:"EMRA energy sector cybersecurity regulation",k:M,s:"Electricity and Gas Companies",d:"Türkiye's energy regulator sets cybersecurity rules for electricity and gas companies, including their industrial control systems.",u:"https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=40224&MevzuatTur=7&MevzuatTertip=5"}]},
+ AUS:{name:"Australia",r:"asia-pacific",lv:"o",items:[
+  {n:"Security of Critical Infrastructure Act 2018 (as amended)",k:M,s:"11 Critical Infrastructure Sectors",d:"The SOCI Act covers 11 critical infrastructure sectors. Owners must register their assets, report incidents, and run a Critical Infrastructure Risk Management Program (CIRMP) built on a recognised cyber framework.",u:"https://www.legislation.gov.au/C2018A00029/latest/text"},
+  {n:"Cyber Security Act 2024",k:M,s:"Businesses Above the Turnover Threshold, Critical Infrastructure",d:"The Cyber Security Act applies to critical infrastructure and to businesses above a turnover threshold. Since 30 May 2025 they must report ransomware payments, and the act also sets security standards for smart devices.",u:"https://www.legislation.gov.au/C2024A00098/latest/text"},
+  {n:"Australian Energy Sector Cyber Security Framework (AESCSF)",k:V,s:"Electricity, Gas and Liquid Fuels",d:"The AESCSF is a maturity framework for electricity, gas and liquid fuels. Energy companies can use it to meet the CIRMP requirement.",u:"https://www.aemo.com.au/initiatives/major-programs/cyber-security/aescsf-framework-and-resources"}]},
+ JPN:{name:"Japan",r:"asia-pacific",lv:"o",items:[
+  {n:"Economic Security Promotion Act",k:M,s:"Designated Critical Infrastructure Operators",d:"Since May 2024, the government reviews critical equipment, including control systems, before designated critical infrastructure operators install it.",u:"https://laws.e-gov.go.jp/law/504AC0000000043"},
+  {n:"Active Cyber Defense Law (2025)",k:P,s:"Critical Infrastructure Operators",d:"This law adds incident and asset reporting duties for critical infrastructure operators. The duties phase in toward 2027.",u:"https://laws.e-gov.go.jp/law/507AC0000000042"},
+  {n:"METI Cyber/Physical Security Guidelines for Factory Systems",k:V,s:"Manufacturing",d:"The Ministry of Economy, Trade and Industry's guidelines give factory owners and their suppliers practical advice on securing OT.",u:"https://www.meti.go.jp/policy/netsecurity/wg1/factorysystems_guideline.html"}]},
+ SGP:{name:"Singapore",r:"asia-pacific",lv:"o",items:[
+  {n:"Cybersecurity Act 2018 (amended 2024)",k:M,s:"Critical Information Infrastructure Owners",d:"Owners of designated critical information infrastructure must report incidents, run audits and assess risk.",u:"https://sso.agc.gov.sg/Act/CA2018"},
+  {n:"Cybersecurity Code of Practice for CII (CCoP 2026)",k:M,s:"CII, Including OT",d:"The code took effect in July 2026 as the successor to CCoP 2.0. It sets binding minimum requirements for critical information infrastructure and connected systems, including OT.",u:"https://www.csa.gov.sg/legislation/codes-of-practice/"},
+  {n:"OT Cybersecurity Masterplan 2024",k:V,s:"OT Owners and Suppliers",d:"The Cyber Security Agency's roadmap for OT owners and suppliers covers workforce skills, information sharing and secure-by-design OT.",u:"https://www.csa.gov.sg/resources/publications/singapore-s-operational-technology-cybersecurity-masterplan-2024/"}]},
+ IND:{name:"India",r:"asia-pacific",lv:"o",items:[
+  {n:"CERT-In Directions (April 2022)",k:M,s:"All Service Providers and Bodies Corporate",d:"India's national computer emergency response team requires all service providers and companies to report incidents within 6 hours and keep logs for 180 days.",u:"https://www.cert-in.org.in/Directions70B.jsp"},
+  {n:"CEA (Cyber Security in Power Sector) Regulations 2026",k:P,s:"Power Sector Entities Operating OT, and Their Vendors",d:"Notified on 31 July 2026, these regulations apply from 1 April 2027 and replace the 2021 guidelines. Power sector entities must isolate OT systems, appoint a chief information security officer, pass audits and report incidents within six hours.",u:"https://cea.nic.in/regulations-category/cac8ae83-0d1e-4d66-9f4f-9c7e181aa26d?lang=en"},
+  {n:"IT Act §70 protected systems and NCIIPC guidance",k:M,s:"Notified Critical Information Infrastructure",d:"Section 70 of the IT Act lets the government declare critical information infrastructure a protected system. The national CII protection centre, NCIIPC, issues guidelines for those entities.",u:"https://www.indiacode.nic.in/handle/123456789/1999"}]},
+ CHN:{name:"China",r:"asia-pacific",lv:"o",items:[
+  {n:"Cybersecurity Law (2017, amended 2025)",k:M,s:"Network Operators and CII Operators",d:"China's Cybersecurity Law applies to network operators and critical information infrastructure operators. It provides the legal basis for the multi-level protection scheme and for critical infrastructure duties.",u:"https://www.cac.gov.cn/2025-12/29/c_1768735112911946.htm"},
+  {n:"CII Security Protection Regulations (2021)",k:M,s:"Critical Information Infrastructure Operators",d:"These regulations require critical information infrastructure operators to set up security management teams, put purchases through security review, and report incidents.",u:"https://www.gov.cn/zhengce/content/2021-08/17/content_5631671.htm"},
+  {n:"MLPS 2.0 (GB/T 22239-2019)",k:M,s:"All Graded Systems",d:"The multi-level protection scheme grades systems and sets security requirements for each grade. An extension adds requirements for industrial control systems.",u:"https://openstd.samr.gov.cn/bzgk/gb/newGbInfo?hcno=BAFB47E8874764186BDB7865E8344DAF"},
+  {n:"MIIT Industrial Control Systems Security Guidelines (2024)",k:V,s:"Enterprises Operating ICS",d:"The industry ministry's guidelines set out 33 measures for enterprises that use industrial control systems, including an inventory of PLC, DCS and SCADA assets.",u:"https://www.gov.cn/zhengce/zhengceku/202402/content_6929643.htm"},
+  {n:"Hong Kong Protection of Critical Infrastructures (Computer Systems) Ordinance (Cap. 653)",k:M,s:"Hong Kong Critical Infrastructure Operators",d:"In force since January 2026, the ordinance applies in Hong Kong only. It sets security duties for designated operators of critical infrastructure, including energy.",u:"https://www.elegislation.gov.hk/hk/cap653"}]},
+ KOR:{name:"South Korea",r:"asia-pacific",lv:"c",items:[
+  {n:"Act on the Protection of Information and Communications Infrastructure",k:M,s:"Designated Critical Infrastructure",d:"The act requires annual vulnerability assessments and protection plans for facilities that the government designates as critical infrastructure.",u:"https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EC%A0%95%EB%B3%B4%ED%86%B5%EC%8B%A0%EA%B8%B0%EB%B0%98%EB%B3%B4%ED%98%B8%EB%B2%95"}]},
+ TWN:{name:"Taiwan",r:"asia-pacific",lv:"c",items:[
+  {n:"Cyber Security Management Act",k:M,s:"Critical Infrastructure Providers",d:"The act assigns critical infrastructure providers to responsibility levels, and each level requires security plans, audits and incident reporting.",u:"https://law.moj.gov.tw/ENG/LawClass/LawAll.aspx?pcode=A0030297"}]},
+ ZAF:{name:"South Africa",r:"africa",lv:"c",items:[
+  {n:"Critical Infrastructure Protection Act 2019",k:P,s:"Declared Critical Infrastructure",d:"The act sets out how the state declares and protects critical infrastructure. It is being phased in.",u:"https://www.gov.za/documents/acts/critical-infrastructure-protection-act-8-2019-english-isixhosa-28-nov-2019"},
+  {n:"Cybercrimes Act 2020",k:M,s:"All Organisations",d:"The Cybercrimes Act defines cyber offences and sets reporting duties for certain providers.",u:"https://www.gov.za/documents/acts/cybercrimes-act-19-2020-english-afrikaans-01-jun-2021"}]},
+ KEN:{name:"Kenya",r:"africa",lv:"c",items:[
+  {n:"CII and Cybercrime Management Regulations 2024",k:M,s:"Critical Information Infrastructure Owners",d:"Made under the Computer Misuse and Cybercrimes Act, these regulations designate critical information infrastructure and require its owners to run audits and report incidents.",u:"https://nc4.go.ke/regulations/procedure-for-designation-of-cii-and-compliance"}]},
+ NGA:{name:"Nigeria",r:"africa",lv:"c",items:[
+  {n:"Cybercrimes Act 2015 (amended 2024)",k:M,s:"Critical National Information Infrastructure",d:"The amended act designates critical national information infrastructure and requires its owners to protect it and report incidents.",u:"https://www.ncc.gov.ng/media/1085/view"}]}
+};
+
+/* Territories drawn on the map. of: country whose rules are shown */
+const TERR={
+ PRI:{name:'Puerto Rico',r:'latin-america',of:'USA',t:'Puerto Rico is a US territory, so US federal rules generally apply. NERC CIP does not cover the island’s grid.'},
+ GUF:{name:'French Guiana',r:'latin-america',of:'FRA',t:'French Guiana is part of France, so French and EU rules apply.'},
+ GRL:{name:'Greenland',r:'north-america',t:'Greenland governs itself within the Kingdom of Denmark and is outside the EU. Danish and EU rules do not apply automatically, and this map has no separate entry for it.'},
+ FLK:{name:'Falkland Islands',r:'latin-america',t:'The Falkland Islands are a UK overseas territory with their own laws. This map has no separate entry for them.'},
+ NCL:{name:'New Caledonia',r:'asia-pacific',t:'New Caledonia is a French territory outside the EU. French rules apply only in part, and this map has no separate entry for it.'},
+ ATF:{name:'French Southern Territories',r:'africa',t:'These French territories have no permanent population.'},
+ ESH:{name:'Western Sahara',r:'africa',t:'The status of Western Sahara is disputed. This map has no separate entry for it.'},
+ CYN:{name:'Northern Cyprus',r:'europe',t:'Only Türkiye recognises Northern Cyprus. EU law is suspended there, and this map has no separate entry for it.'},
+ SOL:{name:'Somaliland',r:'africa',t:'Somaliland declared independence from Somalia but is not widely recognised. This map has no separate entry for it.'}
+};
+/* Small states missing from the map shapes, drawn as dots: lon, lat */
+const DOTS={SGP:[103.8,1.35],BHR:[50.55,26.05],MLT:[14.4,35.9],AND:[1.55,42.55],MCO:[7.42,43.74],SMR:[12.46,43.94],LIE:[9.55,47.15],VAT:[12.45,41.9],BRB:[-59.55,13.2],ATG:[-61.8,17.1],DMA:[-61.35,15.42],GRD:[-61.68,12.1],KNA:[-62.75,17.3],LCA:[-60.98,13.9],VCT:[-61.2,13.25],COM:[43.35,-11.7],MUS:[57.55,-20.3],SYC:[55.45,-4.65],CPV:[-23.6,15.1],STP:[6.6,.25],MDV:[73.5,4.2],WSM:[-172.1,-13.75],TON:[-175.2,-21.2],KIR:[173,1.4],TUV:[179.2,-8.5],NRU:[166.93,-.53],PLW:[134.6,7.5],FSM:[158.2,6.9],MHL:[171.2,7.1]};
+const EU=new Set('AUT BEL BGR HRV CYP CZE DNK EST FIN FRA DEU GRC HUN IRL ITA LVA LTU LUX MLT NLD POL PRT ROU SVK SVN ESP SWE'.split(' '));
+const LV={
+ o:'At least one rule or official guide here names OT or targets a specific industrial sector.',
+ c:'No OT-specific rule was found. General cybersecurity or critical infrastructure law sets the duties that reach industrial operators.',
+ g:'No OT-specific rule was found, and no general critical infrastructure duties. What exists is a strategy, a telecom or public sector rule, or a cybercrime law.',
+ n:'No published cybersecurity law or strategy was found. Start with the regional rules and global baseline below, and check with local sector regulators.'
+};
+const info=id=>C[id]||TERR[id];
+const byRegion=Object.fromEntries(R.map(r=>[r.id,Object.keys(C).filter(c=>C[c].r===r.id).sort((a,b)=>C[a].name.localeCompare(C[b].name))]));
+const the=n=>/^(Bahamas|Central African|Democratic Rep|Republic of|Dominican Rep|Netherlands|Philippines|Maldives|Solomon|Marshall|United|Middle East)/.test(n)?'the '+n:n;
+
+const $=id=>document.getElementById(id);
+const st={reg:'europe',cty:null,filter:'All'};
+let feats=[];
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+/* ---------- Region selector ---------- */
+$('regions').innerHTML=R.map(r=>`<button class="rg" data-r="${r.id}" aria-pressed="false"><i style="background:${r.col}"></i>${r.name}</button>`).join('');
+function selectRegion(id){st.reg=id;st.cty=null;render(true);fly(RI[id].c)}
+$('regions').addEventListener('click',e=>{const b=e.target.closest('.rg');if(b)selectRegion(b.dataset.r)});
+
+/* ---------- Panel ---------- */
+const row=i=>`<li><div class="top"><b><a href="${i.u}" target="_blank" rel="noopener">${i.n}</a></b><span class="badge ${TAG[i.k]}">${i.k}</span></div>${i.s?`<p class="scope">${i.s}</p>`:''}<p>${i.d}</p></li>`;
+const shown=a=>st.filter==='All'?a:a.filter(i=>i.k===st.filter);
+function section(title,items,opts={}){
+  const f=shown(items),n=st.filter==='All'?`${items.length}`:`${f.length} of ${items.length}`;
+  const body=f.length?`<ul>${f.map(row).join('')}</ul>`:`<p class="none">No ${st.filter.toLowerCase()} entries in this section. <button data-all>Show all statuses</button></p>`;
+  if(opts.toggle)return `<div class="sec${opts.cty?' cty':''}"><button class="sech" aria-expanded="${opts.open}" aria-controls="sec-${opts.toggle}" data-tg="${opts.toggle}"><h3>${title}</h3>${opts.ot?'<span class="ot">Names OT</span>':''}<span class="n">${items.length?n:'None found'}</span><span class="tg">${opts.open?'Hide':'Show'}</span></button><div id="sec-${opts.toggle}" ${opts.open?'':'hidden'}>${opts.cty?`<p class="lead">${LV[C[opts.toggle].lv]} <button data-go="${opts.toggle}">Open country profile</button></p>`:''}${items.length?body:''}</div></div>`;
+  return `<div class="sec"><div class="sech"><h3>${title}</h3><span class="n">${n}</span></div>${body}</div>`;
+}
+let globalOpen=!matchMedia('(max-width:900px)').matches;
+const openC=new Set();
+/* EU operator rules bind member states only. Product rules reach anyone who sells into the EU. */
+function regional(id){const r=RI[st.reg];return r.id==='europe'&&id&&!EU.has(id)?r.items.filter(i=>i.product):r.items}
+function own(id){const t=TERR[id];return C[id]?C[id].items:t&&t.of?C[t.of].items:[]}
+function scopeItems(){
+  const r=RI[st.reg];
+  if(st.cty)return[...own(st.cty),...regional(st.cty)];
+  return[...r.items,...byRegion[r.id].flatMap(c=>C[c].items)];
+}
+function render(changed){
+  const r=RI[st.reg],nm=st.cty?info(st.cty).name:null;
+  document.querySelectorAll('.rg').forEach(b=>b.setAttribute('aria-pressed',b.dataset.r===st.reg));
+  $('crumb').innerHTML=`<i style="background:${r.col}"></i>`+(st.cty?`<button data-back>${r.name}</button><span aria-hidden="true">/</span><span>${TERR[st.cty]?'Territory':'Country'}</span>`:`<span>Region</span>`);
+  $('where').textContent=nm||r.name;
+  $('blurb').textContent=st.cty?(C[st.cty]?LV[C[st.cty].lv]:TERR[st.cty].t):r.b;
+  const all=scopeItems();
+  $('stats').innerHTML=['All',...STATUSES].map(s=>{const n=s==='All'?all.length:all.filter(i=>i.k===s).length;
+    return `<button class="stat ${TAG[s]||''}" data-f="${s}" aria-pressed="${st.filter===s}" ${n||s==='All'||st.filter===s?'':'disabled'}><b>${n}</b><span>${s==='All'?'All':s}</span></button>`}).join('');
+  let h='';
+  if(st.cty){const o=own(st.cty),t=TERR[st.cty];if(o.length)h+=section(t?'Rules of '+the(C[t.of].name):'National rules',o);
+    h+=section(r.id==='europe'&&!EU.has(st.cty)?'EU product rules, for sales into the EU':'Across '+the(r.name),regional(st.cty))}
+  else{h+=section('Region-wide',r.items);
+    const cs=byRegion[r.id].filter(c=>st.filter==='All'||shown(C[c].items).length);
+    h+=`<p class="cap">${st.filter==='All'?cs.length+' countries':cs.length+' of '+byRegion[r.id].length+' countries with '+st.filter.toLowerCase()+' entries'}</p>`;
+    for(const c of cs)h+=section(C[c].name,C[c].items,{toggle:c,cty:1,open:st.filter!=='All'||openC.has(c),ot:C[c].lv==='o'})}
+  h+=section('Global baseline',GLOBAL,{toggle:'g',open:globalOpen});
+  const list=$('list');
+  if(changed&&!reduce){list.classList.add('fade');requestAnimationFrame(()=>requestAnimationFrame(()=>list.classList.remove('fade')))}
+  list.innerHTML=h;
+  try{history.replaceState(null,'','#'+st.reg)}catch(e){}
+  paint();
+}
+$('panel').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.f&&!b.disabled){st.filter=(st.filter===b.dataset.f&&b.dataset.f!=='All')?'All':b.dataset.f;render()}
+  else if('all' in b.dataset){st.filter='All';render()}
+  else if('back' in b.dataset){st.cty=null;render(true);fly(RI[st.reg].c)}
+  else if(b.dataset.go){pick(b.dataset.go);$('panel').scrollIntoView({block:'start'})}
+  else if(b.dataset.tg){const k=b.dataset.tg,o=b.getAttribute('aria-expanded')!=='true';
+    if(k==='g')globalOpen=o;else o?openC.add(k):openC.delete(k);
+    b.setAttribute('aria-expanded',o);b.querySelector('.tg').textContent=o?'Hide':'Show';$('sec-'+k).hidden=!o}
+});
+
+/* ---------- Globe ---------- */
+const box=$('globe');let svg,g,proj,path,grat,sphere,lbl,dots,zoom=1;
+const center=id=>{if(DOTS[id])return DOTS[id];const f=feats.find(f=>f.id===id);return f?d3.geoCentroid(f):null};
+const facing=c=>{const r=proj.rotate();return d3.geoDistance(c,[-r[0],-r[1]])<1.5};
+function pick(id){
+  st.cty=id;st.reg=info(id).r;render(true);
+  const c=proj&&center(id);if(c)fly(c);
+}
+const mix=(col,p)=>`color-mix(in srgb,${col} ${p}%,var(--land))`;
+function paint(){
+  if(!g)return;
+  g.selectAll('.c').classed('sel',d=>d.id===st.cty).attr('fill',d=>!d.reg?'var(--land)':d.reg===st.reg?mix(RI[d.reg].col,{o:95,c:66,g:40}[C[d.id]?.lv]||22):mix(RI[d.reg].col,16));
+  placeLabel();
+}
+function placeLabel(){
+  if(!lbl)return;
+  const c=st.cty&&center(st.cty);
+  if(!c){lbl.attr('opacity',0);return}
+  const vis=facing(c),p=proj(c);
+  lbl.text(info(st.cty).name).attr('x',p[0]).attr('y',p[1]-14).attr('opacity',vis?1:0);
+}
+function draw(){if(!svg)return;sphere.attr('d',path);grat.attr('d',path);g.selectAll('path.c').attr('d',path);dots.each(function(d){const p=proj(DOTS[d.id]);this.setAttribute('cx',p[0]);this.setAttribute('cy',p[1]);this.style.display=facing(DOTS[d.id])?'':'none'});placeLabel()}
+function size(){const w=box.clientWidth;if(!w||!proj)return;svg.attr('viewBox',`0 0 ${w} ${w}`);proj.translate([w/2,w/2]).scale(w/2*.97*zoom);draw()}
+function fly([lon,lat]){
+  if(!proj)return;
+  const r0=proj.rotate();let x=-lon;while(x-r0[0]>180)x-=360;while(x-r0[0]<-180)x+=360;
+  const r1=[x,Math.max(-60,Math.min(60,-lat)),0],i=d3.interpolate(r0,r1);
+  svg.transition().duration(reduce?0:750).ease(d3.easeCubicInOut).tween('r',()=>t=>{proj.rotate(i(t));draw()});
+}
+function setZoom(z){zoom=Math.max(.8,Math.min(4,z));size()}
+function rotateBy(dx,dy){const r=proj.rotate();proj.rotate([r[0]+dx,Math.max(-89,Math.min(89,r[1]+dy)),r[2]]);draw()}
+
+function init(){
+  if(!window.d3||!window.topojson||!window.Datamap){$('msg').textContent='The map libraries could not load. Check your connection and reload the page. The standards list still works.';return}
+  const topo=Datamap.prototype.worldTopo;
+  feats=topojson.feature(topo,topo.objects.world).features;
+  for(const f of feats){f.id={Kosovo:'XKX','Northern Cyprus':'CYN',Somaliland:'SOL'}[f.properties?.name]||f.id;f.reg=info(f.id)?.r||null}
+  $('msg').remove();
+  proj=d3.geoOrthographic().clipAngle(90).rotate([-12,-40,0]);path=d3.geoPath(proj);
+  svg=d3.select(box).insert('svg','.tip').attr('tabindex',0).attr('role','img').attr('aria-label','Interactive globe. Click a country to see its rules.');
+  sphere=svg.append('path').datum({type:'Sphere'}).attr('class','sphere');
+  grat=svg.append('path').datum(d3.geoGraticule10()).attr('class','grat');
+  g=svg.append('g');
+  lbl=svg.append('text').attr('class','lbl').attr('opacity',0);
+  const tip=$('tip');
+  const wire=s=>s.on('click',(e,d)=>{if(d.reg)pick(d.id)})
+   .on('mousemove',(e,d)=>{if(!d.reg)return;const b=box.getBoundingClientRect();tip.textContent=info(d.id).name+' · '+RI[d.reg].name;tip.style.left=(e.clientX-b.left)+'px';tip.style.top=(e.clientY-b.top)+'px';tip.style.opacity=1})
+   .on('mouseleave',()=>tip.style.opacity=0);
+  wire(g.selectAll('path').data(feats).join('path').attr('class',d=>'c'+(d.reg?' go':'')));
+  dots=wire(g.selectAll('circle').data(Object.keys(DOTS).map(id=>({id,reg:C[id].r}))).join('circle').attr('class','c go dot').attr('r',4));
+  svg.call(d3.drag().on('start',()=>{tip.style.opacity=0}).on('drag',e=>{const k=75/proj.scale();rotateBy(e.dx*k,-e.dy*k)}));
+  svg.on('wheel',e=>{e.preventDefault();setZoom(zoom*(e.deltaY<0?1.1:.9))},{passive:false});
+  svg.on('keydown',e=>{const m={ArrowLeft:[-8,0],ArrowRight:[8,0],ArrowUp:[0,8],ArrowDown:[0,-8]}[e.key];
+    if(m){e.preventDefault();rotateBy(...m)}else if(e.key==='+'||e.key==='='){setZoom(zoom*1.2)}else if(e.key==='-'){setZoom(zoom/1.2)}});
+  const ro=new ResizeObserver(size);ro.observe(box);
+  size();paint();fly(RI[st.reg].c);
+}
+$('zin').addEventListener('click',()=>setZoom(zoom*1.25));
+$('zout').addEventListener('click',()=>setZoom(zoom/1.25));
+const ib=$('infoBtn'),it=$('infoTip'),showInfo=o=>{it.hidden=!o;ib.setAttribute('aria-expanded',o)};
+ib.addEventListener('click',e=>{e.stopPropagation();showInfo(it.hidden)});
+ib.addEventListener('mouseenter',()=>showInfo(true));ib.addEventListener('mouseleave',()=>showInfo(false));
+ib.addEventListener('blur',()=>showInfo(false));
+document.addEventListener('click',()=>showInfo(false));document.addEventListener('keydown',e=>{if(e.key==='Escape')showInfo(false)});
+
+const h=location.hash.slice(1);if(RI[h])st.reg=h;
+addEventListener('hashchange',()=>{const k=location.hash.slice(1);if(RI[k]&&k!==st.reg)selectRegion(k)});
+render();init();
+}
+</script>
+</body>
+</html>
