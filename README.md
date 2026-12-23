@@ -2,7 +2,7 @@
 
 An interactive globe of the laws, regulations, directives and frameworks that govern OT and industrial control system security in 197 countries.
 
-Live site: https://flyingmonkey789.github.io/ot-frameworks-map/
+Live site: https://otsecuritymap.com/
 
 ## How it works
 
