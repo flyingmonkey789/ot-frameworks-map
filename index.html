@@ -929,8 +929,8 @@ function init(){
   const wire=s=>s.on('click',(e,d)=>{if(d.reg)pick(d.id)})
    .on('mousemove',(e,d)=>{if(!d.reg)return;const b=box.getBoundingClientRect();tip.textContent=info(d.id).name+' · '+RI[d.reg].name;tip.style.left=(e.clientX-b.left)+'px';tip.style.top=(e.clientY-b.top)+'px';tip.style.opacity=1})
    .on('mouseleave',()=>tip.style.opacity=0);
-  wire(g.selectAll('path').data(feats).join('path').attr('class',d=>'c'+(d.reg?' go':'')));
-  dots=wire(g.selectAll('circle').data(Object.keys(DOTS).map(id=>({id,reg:C[id].r}))).join('circle').attr('class','c go dot').attr('r',4));
+  wire(g.selectAll('path').data(feats).join('path').attr('fill','var(--land)').attr('class',d=>'c'+(d.reg?' go':'')));
+  dots=wire(g.selectAll('circle').data(Object.keys(DOTS).map(id=>({id,reg:C[id].r}))).join('circle').attr('fill','var(--land)').attr('class','c go dot').attr('r',4));
   svg.call(d3.drag().on('start',()=>{tip.style.opacity=0}).on('drag',e=>{const k=75/proj.scale();rotateBy(e.dx*k,-e.dy*k)}));
   svg.on('wheel',e=>{e.preventDefault();setZoom(zoom*(e.deltaY<0?1.1:.9))},{passive:false});
   svg.on('keydown',e=>{const m={ArrowLeft:[-8,0],ArrowRight:[8,0],ArrowUp:[0,8],ArrowDown:[0,-8]}[e.key];
