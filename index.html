@@ -105,7 +105,7 @@ main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:v
       <button id="zout" aria-label="Zoom out">−</button>
     </div>
     <div class="info"><button id="infoBtn" aria-label="How to use the globe" aria-expanded="false" aria-controls="infoTip">i</button>
-      <p id="infoTip" role="tooltip" hidden>Drag to rotate and scroll to zoom. Click a country to see its rules. With the globe focused, arrow keys rotate it.</p></div>
+      <p id="infoTip" role="tooltip" hidden>Drag to rotate. Scroll or pinch to zoom. Click a country to see its rules. With the globe focused, arrow keys rotate it.</p></div>
   </div>
 </section>
 
@@ -918,6 +918,15 @@ function fly([lon,lat]){
   const r1=[x,Math.max(-60,Math.min(60,-lat)),0],i=d3.interpolate(r0,r1);
   svg.transition().duration(reduce?0:750).ease(d3.easeCubicInOut).tween('r',()=>t=>{proj.rotate(i(t));draw()});
 }
+/* two-finger pinch: spread zooms, moving both fingers rotates */
+let pinch=null;
+function pinchAt(e){const t=[...e.touches].filter(t=>box.contains(t.target));if(t.length!==2)return null;const[a,b]=t;return{d:Math.max(1,Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY)),x:(a.clientX+b.clientX)/2,y:(a.clientY+b.clientY)/2}}
+function pinchSet(e){const p=pinchAt(e);pinch=p&&{...p,d0:p.d,z0:zoom};if(p){svg&&svg.interrupt();$('tip').style.opacity=0}}
+box.addEventListener('touchstart',pinchSet,{capture:true,passive:true});
+for(const t of['touchend','touchcancel'])box.addEventListener(t,pinchSet,{capture:true,passive:true});
+box.addEventListener('touchmove',e=>{const p=pinch&&proj&&pinchAt(e);if(!p)return;e.preventDefault();
+  const k=75/proj.scale(),q=proj.rotate();proj.rotate([q[0]+(p.x-pinch.x)*k,Math.max(-89,Math.min(89,q[1]-(p.y-pinch.y)*k)),q[2]]);
+  pinch.x=p.x;pinch.y=p.y;setZoom(pinch.z0*p.d/pinch.d0)},{capture:true,passive:false});
 function setZoom(z){zoom=Math.max(.8,Math.min(4,z));size()}
 function rotateBy(dx,dy){const r=proj.rotate();proj.rotate([r[0]+dx,Math.max(-89,Math.min(89,r[1]+dy)),r[2]]);draw()}
 
@@ -939,7 +948,7 @@ function init(){
    .on('mouseleave',()=>tip.style.opacity=0);
   wire(g.selectAll('path').data(feats).join('path').attr('fill','var(--land)').attr('class',d=>'c'+(d.reg?' go':'')));
   dots=wire(g.selectAll('circle').data(Object.keys(DOTS).map(id=>({id,reg:C[id].r}))).join('circle').attr('fill','var(--land)').attr('class','c go dot').attr('r',4));
-  svg.call(d3.drag().on('start',()=>{tip.style.opacity=0}).on('drag',e=>{const k=75/proj.scale();rotateBy(e.dx*k,-e.dy*k)}));
+  svg.call(d3.drag().on('start',()=>{tip.style.opacity=0}).on('drag',e=>{if(pinch)return;const k=75/proj.scale();rotateBy(e.dx*k,-e.dy*k)}));
   svg.on('wheel',e=>{e.preventDefault();setZoom(zoom*(e.deltaY<0?1.1:.9))},{passive:false});
   svg.on('keydown',e=>{const m={ArrowLeft:[-8,0],ArrowRight:[8,0],ArrowUp:[0,8],ArrowDown:[0,-8]}[e.key];
     if(m){e.preventDefault();rotateBy(...m)}else if(e.key==='+'||e.key==='='){setZoom(zoom*1.2)}else if(e.key==='-'){setZoom(zoom/1.2)}});
